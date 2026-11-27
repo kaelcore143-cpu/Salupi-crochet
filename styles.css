@@ -16,12 +16,33 @@ body {
   color: #5a3d47;
   line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Compensar header fijo al navegar por anclas */
+section {
+  scroll-margin-top: 90px;
+}
+
+::selection {
+  background: #ffd9e2;
+  color: #7a4b57;
 }
 
 /* ===== TIPOGRAFÍA ===== */
 h1, h2, h3 {
   font-family: 'Caveat Brush', cursive;
   color: #7a4b57;
+}
+
+/* Accesibilidad: indicador visible de foco en enlaces y controles */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ff8fab;
+  outline-offset: 2px;
 }
 
 .section-title {
@@ -337,6 +358,11 @@ main {
   margin-bottom: 30px;
 }
 
+.hero h1,
+.hero h3 {
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.65);
+}
+
 .hero-decorations {
   display: flex;
   gap: 30px;
@@ -421,6 +447,7 @@ main {
 }
 
 .producto-card img {
+  display: block;
   width: 100%;
   height: 140px;
   object-fit: cover;
@@ -546,6 +573,10 @@ main {
   transition: all 0.3s ease;
 }
 
+.timeline-icon img {
+  display: block;
+}
+
 .historia-texto {
   max-width: 600px;
   margin: 40px auto 0;
@@ -603,6 +634,7 @@ main {
 }
 
 .vendido-card img {
+  display: block;
   width: 100%;
   height: 200px;
   object-fit: contain;
@@ -805,6 +837,7 @@ main {
 }
 
 .item img {
+  display: block;
   width: 100%;
   height: 250px;
   object-fit: contain;
@@ -823,6 +856,18 @@ main {
   font-size: 1.2rem;
   color: #ff6f91;
   font-weight: bold;
+}
+
+/* Accesibilidad: respetar preferencia de reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ===== RESPONSIVE ===== */
@@ -868,7 +913,7 @@ main {
   }
 
   .hero-content {
-    flex-direction: column-reverse;
+    flex-direction: column;
     text-align: center;
     gap: 30px;
   }
@@ -907,7 +952,7 @@ main {
   }
   
   .historia-content {
-    flex-direction: column-reverse;
+    flex-direction: column;
     gap: 30px;
   }
   
