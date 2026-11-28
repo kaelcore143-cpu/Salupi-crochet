@@ -9,11 +9,22 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  --bg: #F6E8DF;
+  --accent: #EFC4C5;
+  --accent-2: #DFA6A5;
+  --sage: #C7D0B5;
+  --lavender: #D9CBE0;
+  --beige: #B99B83;
+  --brown: #754536;
+  --card: #FFF9F5;
+}
+
 body {
-  font-family: 'Indie Flower', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 18px;
-  background-color: #fffaf9;
-  color: #5a3d47;
+  background-color: #F6E8DF;
+  color: #754536;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -26,14 +37,14 @@ section {
 }
 
 ::selection {
-  background: #ffd9e2;
-  color: #7a4b57;
+  background: #EFC4C5;
+  color: #754536;
 }
 
 /* ===== TIPOGRAFÍA ===== */
 h1, h2, h3 {
-  font-family: 'Caveat Brush', cursive;
-  color: #7a4b57;
+  font-family: 'Cormorant Garamond', serif;
+  color: #754536;
 }
 
 /* Accesibilidad: indicador visible de foco en enlaces y controles */
@@ -41,14 +52,16 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #ff8fab;
+  outline: 3px solid #EFC4C5;
   outline-offset: 2px;
 }
 
 .section-title {
+  font-family: 'Cormorant Garamond', serif;
   font-size: 2.5rem;
   text-align: center;
   margin-bottom: 20px;
+  color: #754536;
 }
 
 /* ===== HAMBURGER BUTTON ===== */
@@ -69,7 +82,7 @@ textarea:focus-visible {
   display: block;
   width: 100%;
   height: 3px;
-  background: #7a4b57;
+  background: #754536;
   border-radius: 3px;
   transition: all 0.3s ease;
   transform-origin: center;
@@ -94,9 +107,9 @@ header {
   top: 0;
   width: 100%;
   z-index: 1000;
-  background: #ffd9e2;
+  background: #EFC4C5;
   padding: 15px 30px;
-  box-shadow: 0 2px 10px rgba(122, 75, 87, 0.1);
+  box-shadow: 0 2px 10px rgba(117, 69, 54, 0.1);
 }
 
 .navbar {
@@ -108,9 +121,9 @@ header {
 }
 
 .logo {
-  font-family: 'Caveat Brush', cursive;
+  font-family: 'Brittany Signature', 'Brush Script MT', 'Segoe Script', cursive;
   font-size: 1.8rem;
-  color: #7a4b57;
+  color: #754536;
   font-weight: bold;
   display: flex;
   align-items: center;
@@ -122,8 +135,8 @@ header {
   height: 50px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #ffb6c1;
-  box-shadow: 0 2px 8px rgba(122, 75, 87, 0.2);
+  border: 3px solid #EFC4C5;
+  box-shadow: 0 2px 8px rgba(117, 69, 54, 0.2);
 }
 
 .nav-links {
@@ -133,16 +146,16 @@ header {
 }
 
 .nav-links a {
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   text-decoration: none;
-  color: #7a4b57;
+  color: #754536;
   font-size: 1.1rem;
   transition: color 0.3s;
   letter-spacing: 1px;
 }
 
 .nav-links a:hover {
-  color: #ff6f91;
+  color: #DFA6A5;
 }
 
 /* Espacio para navbar fija */
@@ -218,7 +231,7 @@ main {
   padding: 12px 30px;
   border-radius: 30px;
   text-decoration: none;
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1.1rem;
   letter-spacing: 1px;
   transition: all 0.3s ease;
@@ -227,38 +240,38 @@ main {
 }
 
 .btn-primary {
-  background: #ff8fab;
-  color: white;
-  box-shadow: 0 4px 15px rgba(255, 143, 171, 0.4);
+  background: #EFC4C5;
+  color: #754536;
+  box-shadow: 0 4px 15px rgba(239, 196, 197, 0.5);
 }
 
 .btn-primary:hover {
-  background: #ff6f91;
+  background: #DFA6A5;
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(255, 111, 145, 0.5);
+  box-shadow: 0 6px 20px rgba(223, 166, 165, 0.55);
 }
 
 .btn-ver {
-  background: #7a4b57;
+  background: #754536;
   color: white;
   padding: 8px 20px;
   font-size: 1rem;
 }
 
 .btn-ver:hover {
-  background: #5a3d47;
+  background: #5c3a2b;
 }
 
 .btn-oferta {
   background: white;
-  color: #ff6f91;
+  color: #DFA6A5;
   font-weight: bold;
   padding: 15px 35px;
   font-size: 1.2rem;
 }
 
 .btn-oferta:hover {
-  background: #fff0f5;
+  background: #F6E8DF;
   transform: scale(1.05);
 }
 
@@ -269,15 +282,15 @@ main {
 }
 
 .btn-contacto {
-  background: #ffd9e2;
-  color: #7a4b57;
+  background: #EFC4C5;
+  color: #754536;
   margin: 10px;
   min-width: 140px;
   text-align: center;
 }
 
 .btn-contacto:hover {
-  background: #ff8fab;
+  background: #DFA6A5;
   color: white;
 }
 
@@ -339,22 +352,26 @@ main {
 }
 
 .hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
   font-size: 4.5rem;
-  color: #7a4b57;
+  color: #754536;
   margin-bottom: 10px;
   line-height: 1.2;
 }
 
 .hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
   font-size: 1.8rem;
-  color: #ff8fab;
+  color: #EFC4C5;
   margin-bottom: 5px;
-  font-family: 'Caveat Brush', cursive;
 }
 
 .hero-description {
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1.3rem;
-  color: #8a5d67;
+  color: #754536;
   margin-bottom: 30px;
 }
 
@@ -385,20 +402,21 @@ main {
 .bienvenida {
   padding: 40px 20px;
   text-align: center;
-  background: white;
+  background: #FDF3EA;
 }
 
 .bienvenida-texto {
-  font-family: 'Caveat Brush', cursive;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
   font-size: 2rem;
-  color: #7a4b57;
+  color: #754536;
   margin-bottom: 10px;
 }
 
 /* ===== PRODUCTOS ===== */
 .productos {
   padding: 80px 20px;
-  background: #fff0f5;
+  background: #F6E8DF;
   text-align: center;
 }
 
@@ -427,10 +445,10 @@ main {
 }
 
 .producto-card {
-  background: white;
+  background: #FFF9F5;
   border-radius: 15px;
   padding: 15px 10px;
-  box-shadow: 0 4px 15px rgba(122, 75, 87, 0.1);
+  box-shadow: 0 4px 15px rgba(117, 69, 54, 0.1);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transform-origin: center;
 }
@@ -469,7 +487,7 @@ main {
 /* ===== HISTORIA ===== */
 .historia {
   padding: 80px 20px;
-  background: white;
+  background: #FFF9F5;
   text-align: center;
 }
 
@@ -511,7 +529,7 @@ main {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #ffd9e2, #ff8fab, #ffd9e2);
+  background: linear-gradient(90deg, #EFC4C5, #DFA6A5, #EFC4C5);
   border-radius: 2px;
   transform: translateY(-50%);
 }
@@ -527,28 +545,28 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: white;
+  background: #FFF9F5;
   padding: 10px;
 }
 
 .timeline-icon {
   font-size: 2rem;
   margin-bottom: 10px;
-  background: white;
+  background: #FFF9F5;
   width: 50px;
   height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  box-shadow: 0 4px 15px rgba(122, 75, 87, 0.1);
-  border: 3px solid #ffd9e2;
+  box-shadow: 0 4px 15px rgba(117, 69, 54, 0.1);
+  border: 3px solid #EFC4C5;
 }
 
 .timeline-item h4 {
-  font-family: 'Indie Flower', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1rem;
-  color: #7a4b57;
+  color: #754536;
 }
 
 .timeline-item {
@@ -558,14 +576,14 @@ main {
 }
 
 .timeline-item:hover {
-  background: #fff0f5;
+  background: #F6E8DF;
   transform: scale(1.1);
-  box-shadow: 0 8px 25px rgba(255, 143, 171, 0.3);
+  box-shadow: 0 8px 25px rgba(239, 196, 197, 0.45);
 }
 
 .timeline-item:hover .timeline-icon {
-  border-color: #ff8fab;
-  background: #ffeef3;
+  border-color: #EFC4C5;
+  background: #F6E8DF;
   transform: scale(1.15);
 }
 
@@ -581,13 +599,13 @@ main {
   max-width: 600px;
   margin: 40px auto 0;
   font-size: 1.1rem;
-  color: #6a4d57;
+  color: #754536;
 }
 
 /* ===== MÁS VENDIDOS ===== */
 .mas-vendidos {
   padding: 80px 20px;
-  background: linear-gradient(135deg, #ffeef3 0%, #ffd9e2 100%);
+  background: linear-gradient(135deg, #F6E8DF 0%, #EFDCD2 100%);
   text-align: center;
 }
 
@@ -607,10 +625,10 @@ main {
 }
 
 .vendido-card {
-  background: white;
+  background: #FFF9F5;
   border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 8px 25px rgba(122, 75, 87, 0.1);
+  box-shadow: 0 8px 25px rgba(117, 69, 54, 0.1);
   position: relative;
   transition: transform 0.3s;
 }
@@ -624,13 +642,13 @@ main {
   top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  background: #ff6f91;
-  color: white;
-  font-family: 'Caveat Brush', cursive;
+  background: #EFC4C5;
+  color: #754536;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 1.5rem;
   padding: 5px 20px;
   border-radius: 20px;
-  box-shadow: 0 4px 10px rgba(255, 111, 145, 0.3);
+  box-shadow: 0 4px 10px rgba(239, 196, 197, 0.5);
 }
 
 .vendido-card img {
@@ -645,15 +663,15 @@ main {
 }
 
 .vendido-card h4 {
-  font-family: 'Indie Flower', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1.2rem;
-  color: #5a3d47;
+  color: #754536;
 }
 
 /* ===== OFERTAS ===== */
 .ofertas {
   padding: 80px 20px;
-  background: #ff8fab;
+  background: #EFC4C5;
   text-align: center;
 }
 
@@ -664,7 +682,7 @@ main {
 }
 
 .oferta-banner {
-  background: white;
+  background: #FFF9F5;
   padding: 30px 50px;
   border-radius: 30px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.1);
@@ -691,13 +709,13 @@ main {
 
 .oferta-titulo {
   font-size: 2.5rem;
-  color: #ff6f91;
+  color: #754536;
   margin: 0;
 }
 
 .oferta-descripcion {
   font-size: 1.2rem;
-  color: #7a4b57;
+  color: #754536;
   margin: 15px 0;
   text-align: center;
 }
@@ -711,7 +729,7 @@ main {
 /* ===== GALERÍA ===== */
 .galeria {
   padding: 80px 20px;
-  background: white;
+  background: #FFF9F5;
   text-align: center;
 }
 
@@ -739,7 +757,7 @@ main {
 /* ===== CONTACTO ===== */
 .contacto {
   padding: 80px 20px;
-  background: linear-gradient(135deg, #fffaf9 0%, #ffeef3 100%);
+  background: linear-gradient(135deg, #F6E8DF 0%, #F1DFD2 100%);
   text-align: center;
 }
 
@@ -759,8 +777,8 @@ main {
 
 /* ===== FOOTER ===== */
 .footer {
-  background: #7a4b57;
-  color: white;
+  background: #754536;
+  color: #F6E8DF;
   padding: 40px 20px;
   text-align: center;
 }
@@ -772,33 +790,33 @@ main {
 }
 
 .footer h3 {
-  color: white;
+  color: #F6E8DF;
   font-size: 1.5rem;
   margin-bottom: 5px;
 }
 
 .footer p {
-  color: #ffd9e2;
+  color: #EFC4C5;
   font-size: 1.1rem;
 }
 
 /* ===== CATEGORÍAS DE PRODUCTOS ===== */
 .catalogo {
   padding: 100px 20px 60px;
-  background: linear-gradient(135deg, #fffaf9 0%, #ffeef3 50%, #fff0f5 100%);
+  background: linear-gradient(135deg, #F6E8DF 0%, #F1DFD2 50%, #F6E8DF 100%);
   min-height: 100vh;
   text-align: center;
 }
 
 .catalogo h1 {
   font-size: 3rem;
-  color: #7a4b57;
+  color: #754536;
   margin-bottom: 15px;
 }
 
 .catalogo > p {
   font-size: 1.3rem;
-  color: #8a5d67;
+  color: #754536;
   margin-bottom: 40px;
 }
 
@@ -823,17 +841,17 @@ main {
 }
 
 .item {
-  background: white;
+  background: #FFF9F5;
   border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 8px 25px rgba(122, 75, 87, 0.1);
+  box-shadow: 0 8px 25px rgba(117, 69, 54, 0.1);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transform-origin: center;
 }
 
 .item:hover {
   transform: scale(1.05);
-  box-shadow: 0 15px 35px rgba(122, 75, 87, 0.2);
+  box-shadow: 0 15px 35px rgba(117, 69, 54, 0.2);
 }
 
 .item img {
@@ -848,13 +866,13 @@ main {
 
 .item h3 {
   font-size: 1.3rem;
-  color: #7a4b57;
+  color: #754536;
   margin-bottom: 10px;
 }
 
 .item p {
   font-size: 1.2rem;
-  color: #ff6f91;
+  color: #DFA6A5;
   font-weight: bold;
 }
 
@@ -887,7 +905,7 @@ main {
     flex-direction: column;
     width: 100%;
     gap: 0;
-    background: #ffd9e2;
+    background: #EFC4C5;
     padding: 10px 0;
     margin-top: 10px;
   }
@@ -1238,9 +1256,9 @@ main {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: #ffd9e2;
-  border: 2px solid #7a4b57;
-  color: #7a4b57;
+  background: #EFC4C5;
+  border: 2px solid #754536;
+  color: #754536;
   font-size: 2rem;
   line-height: 1;
   width: 42px;
@@ -1256,7 +1274,7 @@ main {
 }
 
 .carrusel-btn:hover {
-  background: #7a4b57;
+  background: #754536;
   color: white;
 }
 
@@ -1274,7 +1292,7 @@ main {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #e8b4be;
+  background: #C7D0B5;
   border: none;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
@@ -1282,7 +1300,7 @@ main {
 }
 
 .carrusel-dot.active {
-  background: #7a4b57;
+  background: #754536;
   transform: scale(1.3);
 }
 
@@ -1299,7 +1317,7 @@ main {
   width: 100%;
   height: 350px;
   object-fit: contain;
-  background: #fff0f4;
+  background: #F6E8DF;
   border-radius: 16px;
   display: block;
 }
@@ -1310,18 +1328,18 @@ main {
   width: 100%;
   margin-top: 10px;
   padding: 8px 0;
-  background: #7a4b57;
+  background: #754536;
   color: white;
   border: none;
   border-radius: 20px;
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
 }
 
 .btn-agregar:hover {
-  background: #5a3340;
+  background: #5c3a2b;
   transform: scale(1.03);
 }
 
@@ -1332,7 +1350,7 @@ main {
   right: 25px;
   width: 60px;
   height: 60px;
-  background: #7a4b57;
+  background: #754536;
   color: white;
   border: none;
   border-radius: 50%;
@@ -1359,8 +1377,8 @@ main {
   position: absolute;
   top: -4px;
   right: -4px;
-  background: #ff6f91;
-  color: white;
+  background: #EFC4C5;
+  color: #754536;
   font-size: 0.75rem;
   font-weight: bold;
   width: 20px;
@@ -1393,11 +1411,11 @@ main {
   right: -380px;
   width: 360px;
   height: 100%;
-  background: #fff9fb;
+  background: #FFF9F5;
   z-index: 1100;
   display: flex;
   flex-direction: column;
-  box-shadow: -4px 0 30px rgba(122, 75, 87, 0.2);
+  box-shadow: -4px 0 30px rgba(117, 69, 54, 0.2);
   transition: right 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
@@ -1410,14 +1428,14 @@ main {
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  border-bottom: 2px solid #ffd9e2;
-  background: #ffd9e2;
+  border-bottom: 2px solid #EFC4C5;
+  background: #EFC4C5;
 }
 
 .carrito-header h3 {
-  font-family: 'Caveat Brush', cursive;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 1.6rem;
-  color: #7a4b57;
+  color: #754536;
   margin: 0;
 }
 
@@ -1425,7 +1443,7 @@ main {
   background: none;
   border: none;
   font-size: 1.8rem;
-  color: #7a4b57;
+  color: #754536;
   cursor: pointer;
   line-height: 1;
   padding: 0;
@@ -1442,8 +1460,8 @@ main {
 
 .carrito-vacio {
   text-align: center;
-  color: #b0859a;
-  font-family: 'Mansalva', cursive;
+  color: #B99B83;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1.1rem;
   margin-top: 40px;
 }
@@ -1452,10 +1470,10 @@ main {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: white;
+  background: #FFF9F5;
   border-radius: 12px;
   padding: 10px;
-  box-shadow: 0 2px 8px rgba(122, 75, 87, 0.08);
+  box-shadow: 0 2px 8px rgba(117, 69, 54, 0.08);
 }
 
 .carrito-item img {
@@ -1472,9 +1490,9 @@ main {
 }
 
 .carrito-item-info p {
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 0.95rem;
-  color: #5a3340;
+  color: #754536;
   margin: 0 0 6px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1494,9 +1512,9 @@ main {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1.5px solid #7a4b57;
+  border: 1.5px solid #754536;
   background: white;
-  color: #7a4b57;
+  color: #754536;
   font-size: 1rem;
   cursor: pointer;
   display: flex;
@@ -1508,14 +1526,14 @@ main {
 }
 
 .carrito-qty button:hover {
-  background: #7a4b57;
+  background: #754536;
   color: white;
 }
 
 .carrito-qty span {
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1rem;
-  color: #7a4b57;
+  color: #754536;
   min-width: 20px;
   text-align: center;
 }
@@ -1523,7 +1541,7 @@ main {
 .carrito-item-del {
   background: none;
   border: none;
-  color: #d0748a;
+  color: #B99B83;
   font-size: 1.4rem;
   cursor: pointer;
   flex-shrink: 0;
@@ -1533,31 +1551,31 @@ main {
 }
 
 .carrito-item-del:hover {
-  color: #a0334a;
+  color: #754536;
 }
 
 .carrito-footer {
   padding: 16px;
-  border-top: 2px solid #ffd9e2;
+  border-top: 2px solid #EFC4C5;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
 .btn-vaciar {
-  background: white;
-  color: #7a4b57;
-  border: 2px solid #7a4b57;
+  background: #FFF9F5;
+  color: #754536;
+  border: 2px solid #754536;
   border-radius: 20px;
   padding: 10px;
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .btn-vaciar:hover {
-  background: #ffd9e2;
+  background: #F6E8DF;
 }
 
 .btn-whatsapp-carrito {
@@ -1565,7 +1583,7 @@ main {
   color: white;
   border-radius: 20px;
   padding: 12px;
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1rem;
   text-align: center;
   text-decoration: none;
@@ -1581,11 +1599,11 @@ main {
   position: fixed;
   bottom: 160px;
   right: 25px;
-  background: #7a4b57;
+  background: #754536;
   color: white;
   padding: 10px 18px;
   border-radius: 20px;
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1rem;
   z-index: 2000;
   opacity: 0;
@@ -1602,13 +1620,13 @@ main {
 /* ===== SECCIÓN PERSONALIZAR ===== */
 .personalizar {
   padding: 60px 30px;
-  background: linear-gradient(135deg, #fff0f4 0%, #ffd9e2 100%);
+  background: linear-gradient(135deg, #F6E8DF 0%, #F1DFD2 100%);
 }
 
 .personalizar-subtitulo {
   text-align: center;
-  font-family: 'Mansalva', cursive;
-  color: #b0859a;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
+  color: #B99B83;
   font-size: 1.2rem;
   margin-bottom: 40px;
 }
@@ -1634,17 +1652,17 @@ main {
 }
 
 .personalizar-paso {
-  background: white;
+  background: #FFF9F5;
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 4px 15px rgba(122, 75, 87, 0.1);
+  box-shadow: 0 4px 15px rgba(117, 69, 54, 0.1);
 }
 
 .personalizar-label {
   display: block;
-  font-family: 'Caveat Brush', cursive;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 1.4rem;
-  color: #7a4b57;
+  color: #754536;
   margin-bottom: 16px;
 }
 
@@ -1657,17 +1675,17 @@ main {
 .cat-btn {
   padding: 8px 20px;
   border-radius: 20px;
-  border: 2px solid #7a4b57;
-  background: white;
-  color: #7a4b57;
-  font-family: 'Mansalva', cursive;
+  border: 2px solid #754536;
+  background: #FFF9F5;
+  color: #754536;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .cat-btn:hover, .cat-btn.active {
-  background: #7a4b57;
+  background: #754536;
   color: white;
 }
 
@@ -1691,13 +1709,13 @@ main {
 }
 
 .miniatura-item:hover {
-  border-color: #e8b4be;
-  background: #fff0f4;
+  border-color: #C7D0B5;
+  background: #F6E8DF;
 }
 
 .miniatura-item.active {
-  border-color: #7a4b57;
-  background: #fff0f4;
+  border-color: #754536;
+  background: #F6E8DF;
 }
 
 .miniatura-item img {
@@ -1708,9 +1726,9 @@ main {
 }
 
 .miniatura-item span {
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 0.8rem;
-  color: #7a4b57;
+  color: #754536;
   text-align: center;
   line-height: 1.2;
 }
@@ -1728,22 +1746,22 @@ main {
 
 .extra-field label {
   display: block;
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 0.95rem;
-  color: #7a4b57;
+  color: #754536;
   margin-bottom: 6px;
 }
 
 .extra-field input,
 .extra-field textarea {
   width: 100%;
-  border: 2px solid #ffd9e2;
+  border: 2px solid #EFC4C5;
   border-radius: 10px;
   padding: 10px 12px;
-  font-family: 'Mansalva', cursive;
+  font-family: 'Montserrat Light', 'Montserrat', sans-serif;
   font-size: 1rem;
-  color: #5a3340;
-  background: #fff9fb;
+  color: #754536;
+  background: #FFF9F5;
   box-sizing: border-box;
   transition: border-color 0.2s;
   resize: vertical;
@@ -1752,24 +1770,24 @@ main {
 .extra-field input:focus,
 .extra-field textarea:focus {
   outline: none;
-  border-color: #7a4b57;
+  border-color: #754536;
 }
 
 .btn-agregar-personalizado {
   width: 100%;
   padding: 14px;
-  background: #7a4b57;
+  background: #754536;
   color: white;
   border: none;
   border-radius: 25px;
-  font-family: 'Caveat Brush', cursive;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 1.3rem;
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
 }
 
 .btn-agregar-personalizado:hover {
-  background: #5a3340;
+  background: #5c3a2b;
   transform: scale(1.02);
 }
 
