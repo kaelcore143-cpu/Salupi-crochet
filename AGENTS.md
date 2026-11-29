@@ -2,48 +2,39 @@
 
 ## Project
 
-Static marketing/content site for "Salupi Crochet" (handmade amigurumi shop).
-Deployed via GitHub Pages from the repo root to `salupicrochet.com`
-(`CNAME`, repo `kaelcore143-cpu/Salupi-crochet`, branch `main`). No build step,
-no framework, no bundler.
+Single-seller e-commerce SPA for "Salupi Crochet" (handmade amigurumi shop).
+Arquitectura clonada de `apice-web`. Deployed via GitHub Pages (Actions) from `main`
+to `salupicrochet.com` (`public/CNAME`, repo `kaelcore143-cpu/Salupi-crochet`).
+
+## Stack
+
+- Vite 5 + React 18 + React Router 6 (SPA) + Tailwind CSS 3 + lucide-react
+- Type: `"type": "module"`
 
 ## Commands
 
-- No toolchain configured: no `package.json`, linter, formatter, typecheck, tests,
-  or CI. There is nothing to run or fix automatically.
-- Local preview: open `index.html` in a browser, or serve statically from the
-  repo root (e.g. `python -m http.server 8000`).
+- `npm install` — install deps
+- `npm run dev` — dev server `http://localhost:5173`
+- `npm run build` — production build to `/dist`
+- `npm run preview` — preview build
+- No tests/linter configured. Deploy = push to `main` (`.github/workflows/deploy.yml`, Node 20).
+
+On Windows, use `npm.cmd` if `npm.ps1` is blocked by execution policy.
 
 ## Structure
 
-- `index.html` is the main single-page site. Sections are anchored via `id`
-  (`#inicio`, `#productos`, `#personalizar`, `#historia`, `#vendidos`, `#ofertas`,
-  `#galeria`, `#contacto`).
-- Category pages (`amigurumis.html`, `bebes.html`, `flores.html`, `natalicios.html`,
-  `otros.html`, `ropaparabebes.html`) are thin pages that link to the matching
-  section on `index.html`.
-- `styles.css` is the only active stylesheet. Do not edit
-  `styles-backup.css` / `styles-new.css` or `index-backup.html` — they are archived.
-- All JavaScript lives in inline `<script>` blocks inside the HTML pages (no external
-  JS files). Cart + WhatsApp logic are duplicated per page.
+- `src/data/products.js` — product catalog (`PRODUCTS`); add products here
+- `src/data/categories.js`, `src/data/coupons.js`, `src/data/index.js` — data layer; UI imports ONLY from `data/index.js`
+- `src/pages/` — routes wired in `src/App.jsx`
+- `src/components/`, `src/context/`, `src/hooks/`, `src/utils/`
+- `public/` — flat URL static assets; `CNAME`, `404.html`, `favicon.svg`, `salupi-placeholder.svg`
 
-## Conventions and gotchas
+## Conventions
 
-- Design system in force (visual refresh 2026): warm ivory background `#F6E8DF`, dusty rose accent `#EFC4C5`, vintage rose `#DFA6A5`, sage `#C7D0B5`, lavender `#D9CBE0`, beige `#B99B83`, typographic brown `#754536`; card tint `#FFF9F5`. Do not reintroduce the old palette (`#7a4b57`, `#5a3d47`, `#ff8fab`, `#ff6f91`, `#ffd9e2`).
-- Fonts in force: Cormorant Garamond (headings/script accents), Montserrat Light (body/UI), Lora (secondary serif); Brittany Signature fallback to `'Brush Script MT', 'Segoe Script', cursive`. Old fonts (Caveat Brush, Mansalva, Indie Flower) are gone from active pages.
-- Slogan: «Cuentos que cobran vida» (hero subtitle).
-- Max two typefaces per design piece; max 1-2 decorative elements (flor/lana) per section.
-
-## Backend and gotchas
-
-- Cart state: `localStorage` key `salupi_carrito`; WhatsApp number `573052782134`
-  (used in `wa.me` links).
-- All asset paths (images, favicon) and font references are relative to the repo
-  root; assets live flat in the root — do not move files without updating references.
-- Fonts load from Google Fonts CDN (Caveat Brush, Mansalva, Indie Flower) via
-  `<link>` tags in each page; custom fonts require internet, otherwise fallbacks apply.
-- Site copy is in Spanish; keep UI text in Spanish.
-- `ARCHIVOS_ELIMINADOS.txt` lists files removed in May 2026 — do not re-add or rename
-  without checking with the user.
-- `README.md` is effectively empty — don't rely on it for project context.
-- Current working tree is not clean: `salupi-logo.PNG` is modified (binary change).
+- Cart `localStorage` key `salupi_carrito`; reviews `salupi_resenas`. WhatsApp number `573052782134`.
+- Checkout is WhatsApp; no backend/payments.
+- `precio` = integer COP or `null` ("Consultar precio"). No fabricated prices — leave `null` until confirmed.
+- Spanish UI copy.
+- **Images are NOT from the old repo.** New photos go in `public/` (flat URLs); `public/` is copied verbatim to `dist`.
+- Do NOT use old palette (`#7a4b57`, `#5a3d47`, `#ff8fab`, `#ff6f91`, `#ffd9e2`).
+- SPA on GitHub Pages needs `public/404.html` + restore script in `index.html`; `vite.config.js` `base: '/'`.

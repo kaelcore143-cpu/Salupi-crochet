@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Salupi Crochet">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="398" height="398" fill="none" stroke="#F1C7C3" stroke-width="2"/>
+  <g fill="none" stroke="#DCA49F" stroke-width="4" stroke-linecap="round" opacity="0.5">
+    <path d="M80 150c24-24 48-24 48 0s24 24 48 0 48-24 48 0"/>
+    <path d="M80 200c24-24 48-24 48 0s24 24 48 0 48-24 48 0"/>
+    <path d="M80 250c24-24 48-24 48 0s24 24 48 0 48-24 48 0"/>
+  </g>
+  <text x="200" y="330" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="20" fill="#B89981">Salupi Crochet</text>
+</svg>

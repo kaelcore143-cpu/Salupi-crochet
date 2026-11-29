@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Paleta Salupi 2026 */
+  --bg: #F6EBE1;      /* Crema / Beige claro */
+  --accent: #F1C7C3;  /* Rosa claro */
+  --accent-2: #DCA49F;/* Rosa viejo / Rosa palo */
+  --sage: #C2CBAD;    /* Verde salvia */
+  --lavender: #D1C5D9;/* Lavanda / Lila palido */
+  --beige: #B89981;   /* Marron claro / Taupe */
+  --brown: #6D4334;   /* Marron oscuro / Chocolate (texto) */
+  --card: #FFFFFF;    /* superficie de tarjetas */
+  /* canales RGB para modificadores de opacion en Tailwind */
+  --bg-rgb: 246 235 225;
+  --card-rgb: 255 255 255;
+  --accent-rgb: 241 199 195;
+  --accent-2-rgb: 220 164 159;
+  --sage-rgb: 194 203 173;
+  --lavender-rgb: 209 197 217;
+  --beige-rgb: 184 153 129;
+  --brown-rgb: 109 67 52;
+
+  /* ---- tokens de diseño ---- */
+  /* tipografía */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+  --font-secondary: 'Lora', Georgia, serif;
+  --font-script: 'Brittany Signature', 'Brush Script MT', 'Segoe Script', cursive;
+  /* espaciado base 4px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  /* bordes */
+  --radius-sm: 0.5rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+  /* sombras */
+  --shadow-sm: 0 1px 2px rgba(109, 67, 52, 0.08);
+  --shadow: 0 4px 14px rgba(109, 67, 52, 0.10);
+  --shadow-lg: 0 12px 32px rgba(109, 67, 52, 0.16);
+  /* color de foco / acento */
+  --focus-ring: var(--accent-2);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* compensar header fijo al navegar por anclas */
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--brown);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--brown);
+  line-height: 1.15;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--brown);
+}
+
+/* accesibilidad: foco visible */
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+
+
+
+/* patrón de fondo para hero y footer */
+.bg-pattern {
+  background-image:
+    linear-gradient(var(--pattern-overlay, rgba(246, 235, 225, 0.4)), var(--pattern-overlay, rgba(246, 235, 225, 0.4))),
+    url('/hero-pattern.svg');
+  background-size: auto, 60px 60px;
+  background-repeat: no-repeat, repeat;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  border-radius: var(--radius, 0.75rem);
+  background-color: color-mix(in srgb, var(--brown) 8%, transparent);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--card) 70%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+/* fondo con patrón (seamless) + capa de transparencia para legibilidad */
+
+
+
+@layer components {
+  /* ---------- Botones (mismo lenguaje + estados hover/focus/active/disabled) ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-sans text-sm font-medium
+      transition-all duration-200;
+    min-height: 2.75rem; /* área táctil ≥44px */
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .btn:disabled { @apply cursor-not-allowed opacity-50; transform: none; }
+
+  .btn-primary {
+    @apply btn bg-salupi-accent text-salupi-brown;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow); }
+  .btn-brown {
+    @apply btn bg-salupi-brown text-white;
+  }
+  .btn-brown:hover:not(:disabled) { opacity: 0.9; }
+  .btn-outline {
+    @apply btn border border-salupi-brown/30 bg-salupi-card text-salupi-brown;
+  }
+  .btn-outline:hover:not(:disabled) { @apply border-salupi-brown; background-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .btn-ghost {
+    @apply btn text-salupi-brown;
+  }
+  .btn-ghost:hover:not(:disabled) { background-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+  /* ---------- Card ---------- */
+  .card {
+    @apply rounded-2xl bg-salupi-card transition-shadow duration-200;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid color-mix(in srgb, var(--brown) 8%, transparent);
+  }
+  .card:hover { box-shadow: var(--shadow); }
+
+  /* ---------- Campos (inputs/textarea/select) ---------- */
+  .field {
+    @apply w-full rounded-xl border border-salupi-brown/20 bg-salupi-card px-3 py-2 text-sm text-salupi-brown;
+    min-height: 2.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field::placeholder { color: color-mix(in srgb, var(--brown) 80%, transparent); }
+  .field:hover { @apply border-salupi-brown/40; }
+  .field:focus-visible { outline: none; @apply border-salupi-brown/50; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 35%, transparent); }
+  .field:disabled { @apply cursor-not-allowed opacity-50; }
+
+  /* ---------- Modal / drawer ---------- */
+  .modal-overlay { @apply fixed inset-0 z-50; background-color: color-mix(in srgb, var(--brown) 30%, transparent); }
+  .modal-panel { @apply rounded-2xl bg-salupi-card; box-shadow: var(--shadow-lg); border: 1px solid color-mix(in srgb, var(--brown) 10%, transparent); }
+
+  /* ---------- Tipografía / utilidades ---------- */
+  .section-title { @apply font-serif text-3xl font-semibold text-salupi-brown md:text-4xl; }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-salupi-brown/15 bg-salupi-card px-3 py-1
+      text-xs font-medium text-salupi-brown;
+  }
+}

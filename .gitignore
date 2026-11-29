@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+
+# Entorno local
+.env
+.env.local
+.env.*.local
+
+# Editores / SO
+.DS_Store
+*.local
+.vscode/
+.idea/
