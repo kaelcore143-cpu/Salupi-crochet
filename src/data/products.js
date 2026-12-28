@@ -3,6 +3,8 @@
 
 import { bebes as bebesGallery, flores as floresGallery, personajes as personajesGallery, conejaRita, grados as gradosGallery } from './gallery'
 
+import { SUPPLIES } from './supplies'
+
 export const PRODUCTS = [
   // --------------------------- AMIGURUMIS ---------------------------
   {
@@ -269,6 +271,9 @@ export const PRODUCTS = [
     imagenes: [gradosGallery[8]],
     personalizable: true,
   },
+
+  // ----------------------------- INSUMOS ----------------------------
+  ...SUPPLIES,
 ]
 
 export const PLACEHOLDER_IMAGE = '/salupi-placeholder.svg'

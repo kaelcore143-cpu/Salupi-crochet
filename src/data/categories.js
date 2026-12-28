@@ -38,6 +38,12 @@ export const CATEGORIES = [
     mascota: '/salupi-logo-rosado.jpg',
   },
   {
+    id: 'insumos',
+    nombre: 'Insumos',
+    descripcion: 'Todo lo que necesitas para crear tus propios proyectos.',
+    mascota: '/salupi-logo-rosado.jpg',
+  },
+  {
     id: 'otros',
     nombre: 'Otros',
     descripcion: 'Varios tejidos hechos a mano, únicos y personalizables.',

@@ -1,131 +1,210 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, Gem, Gift, Heart, Mail, ShoppingCart, Truck } from 'lucide-react'
 import useSeo from '../hooks/useSeo'
-import ProductCard from '../components/ProductCard'
-import CategoryCard from '../components/CategoryCard'
-import EmptyState from '../components/EmptyState'
-import BrandImg from '../components/BrandImg'
-import { TOP_LEVEL_CATEGORIES, getFeatured, getOnSale } from '../data/index'
-import { contactWhatsAppLink } from '../utils/whatsapp'
+import AddToCartButton from '../components/AddToCartButton'
+import { getByCategory, getProduct, productImage } from '../data/index'
+import { priceLabel } from '../utils/format'
+import { contactWhatsAppLink, WA_NUMBER } from '../utils/whatsapp'
+
+const img = (n) => `/img/home/${n}.jpg`
+
+const HERO = [
+  { src: img('hero-coneja'), alt: 'Coneja Rita tejida en crochet' },
+  { src: img('hero-graduada'), alt: 'Muñeca graduada tejida en crochet' },
+  { src: img('hero-graduado'), alt: 'Muñeco graduado tejido en crochet' },
+]
+
+const CATS = [
+  ['Amigurumis', 'cat-amigurumis', '/categoria/amigurumis'],
+  ['Flores Eternas', 'cat-flores', '/categoria/flores'],
+  ['Regalos Personalizados', 'cat-regalos', '/producto/munecos-personalizados'],
+  ['Bebés', 'cat-bebes', '/categoria/bebes'],
+  ['Graduados', 'cat-grados', '/categoria/grados'],
+  ['Hogar', 'cat-hogar', '/categoria/otros'],
+  ['Detalles Especiales', 'cat-detalles', '/categoria/natalicios'],
+]
+
+const FEATURED = [
+  ['coneja-rita', img('dest-coneja')],
+  ['graduacion', img('dest-graduada')],
+  ['detalles-florales', img('dest-flores')],
+]
+
+const PERKS = [
+  [Gem, 'Alta Calidad en Nuestros Productos'],
+  [Truck, 'Envíos Rápidos a Todo el País'],
+  [Heart, 'Atención Personalizada'],
+  [Gift, 'Empaque Especial'],
+]
+
+function Title({ children }) {
+  return (
+    <div className="mb-4 flex items-center gap-3 text-salupi-berry">
+      <span className="h-px flex-1 bg-salupi-accentDark" />
+      <Heart size={16} aria-hidden="true" />
+      <h2 className="font-script text-3xl font-bold">{children}</h2>
+      <Heart size={16} aria-hidden="true" />
+      <span className="h-px flex-1 bg-salupi-accentDark" />
+    </div>
+  )
+}
+
+function MiniCard({ product, image }) {
+  return (
+    <article className="card flex flex-col p-2 text-center">
+      <Link to={`/producto/${product.slug}`} className="block">
+        <img src={image} alt={product.nombre} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+        <h3 className="mt-2 font-sans text-sm font-semibold leading-tight">{product.nombre}</h3>
+      </Link>
+      <p className="mb-2 mt-auto pt-1 text-sm font-semibold">{priceLabel(product)}</p>
+      <AddToCartButton product={product} label="Agregar" className="btn w-full bg-salupi-accent px-2 text-salupi-brown" />
+    </article>
+  )
+}
+
+function Newsletter() {
+  const [email, setEmail] = useState('')
+
+  function onSubmit(e) {
+    e.preventDefault()
+    const text = `Hola Salupi! Quiero recibir sus novedades. Mi correo es ${email}`
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="card p-4">
+      <p className="mb-3 text-center text-sm font-semibold">Suscríbete y recibe nuestras novedades</p>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <label className="field flex items-center gap-2 rounded-full">
+          <Mail size={18} aria-hidden="true" />
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Tu correo electrónico"
+            aria-label="Tu correo electrónico"
+            className="w-full min-w-0 bg-transparent focus:outline-none"
+          />
+        </label>
+        <button type="submit" className="btn-primary">Suscribirme</button>
+      </div>
+      <p className="mt-2 text-center text-xs">Se envía por WhatsApp.</p>
+    </form>
+  )
+}
 
 export default function Home() {
   useSeo({})
-  const featured = getFeatured(4)
-  const onSale = getOnSale(4)
+  const featured = FEATURED.map(([slug, image]) => [getProduct(slug), image]).filter(([p]) => p)
+  const supplies = getByCategory('insumos')
 
   return (
     <div>
-      {/* ---------------- HERO ---------------- */}
-      <section className="bg-pattern relative overflow-hidden border-b border-salupi-brown/10">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 md:grid-cols-2 md:py-24">
-          <div className="animate-slide-up text-center md:text-left">
-            <h1 className="font-serif text-5xl font-bold text-salupi-brown md:text-6xl">SALUPI CROCHET</h1>
-            <p className="mt-3 font-serif text-2xl italic text-salupi-brown">Cuentos que cobran vida</p>
-            <p className="mt-1 text-salupi-brown/90">Cada creación tiene historia</p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-              <Link to="/catalogo" className="btn-primary">Explorar catálogo</Link>
-              <a href={contactWhatsAppLink()} target="_blank" rel="noopener" className="btn-outline">Pedir por WhatsApp</a>
-            </div>
+      {/* HERO */}
+      <section className="bg-gradient-to-r from-salupi-bg to-salupi-accent/70">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[2fr_3fr]">
+          <div className="animate-slide-up text-center">
+            <h1 className="font-script text-6xl font-bold">
+              Salupi Crochet <Heart className="inline" size={32} aria-hidden="true" />
+            </h1>
+            <p className="mt-3 font-script text-3xl">Creación, color y ternura en un solo lugar</p>
+            <p className="mt-3 text-sm">
+              Amigurumis, flores, regalos y ahora…<br />¡todos los insumos que necesitas para crear!
+            </p>
+            <Link to="/catalogo" className="btn-primary mt-5 px-8 text-base">
+              <ShoppingCart size={18} aria-hidden="true" /> Comprar Ahora <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-          <div className="relative flex justify-center">
-            <BrandImg src="/salupi-logo-rosado.jpg" alt="Arreglo floral tejido en crochet" className="max-h-80 w-full max-w-md rounded-2xl object-cover shadow-md" hiddenIfMissing />
-            {/* decoraciones máx 1-2 por sección */}
-            <span className="pointer-events-none absolute -left-4 top-0 hidden md:block">
-              <BrandImg src="/flor.svg" alt="" className="h-16 w-16 object-contain opacity-80" hiddenIfMissing />
-            </span>
-            {/* flor flotante del lado derecho */}
-            <span className="pointer-events-none absolute -right-4 bottom-4 z-10 hidden md:block">
-              <BrandImg src="/flor.svg" alt="" className="h-16 w-16 animate-float object-contain" hiddenIfMissing />
-            </span>
+          <div className="grid grid-cols-3 items-end gap-3">
+            {HERO.map((h, i) => (
+              <img
+                key={h.src}
+                src={h.src}
+                alt={h.alt}
+                className={`aspect-[3/4] w-full rounded-t-full rounded-b-3xl border-4 border-white object-cover shadow-lg ${i === 1 ? 'md:-translate-y-4' : ''}`}
+              />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ---------------- BIENVENIDA ---------------- */}
-      <section className="bg-salupi-accent/20">
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-5">
-          <span className="font-serif text-lg tracking-wide text-salupi-brown">SALUPI TE DA LA BIENVENIDA</span>
-          <BrandImg src="/salupi-logo-rosado.jpg" alt="Salupi" className="h-12 w-auto object-contain" hiddenIfMissing />
-        </div>
-      </section>
-
-      {/* ---------------- CATEGORÍAS ---------------- */}
-      <section className="mx-auto max-w-7xl px-4 py-14">
-        <h2 className="section-title mb-3 text-center">¿Qué te gustaría descubrir hoy?</h2>
-        <p className="mb-8 text-center text-salupi-brown/90">Explora nuestras categorías</p>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {TOP_LEVEL_CATEGORIES.map((c) => (
-            <CategoryCard key={c.id} category={c} />
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-6">
+        {/* CATEGORÍAS */}
+        <nav aria-label="Categorías" className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {CATS.map(([name, pic, to]) => (
+            <Link key={name} to={to} className="flex flex-col items-center gap-2 rounded-t-full rounded-b-2xl bg-salupi-accent/60 p-2 pb-3 text-center transition hover:-translate-y-1 hover:bg-salupi-accent">
+              <img src={img(pic)} alt="" loading="lazy" className="aspect-square w-full rounded-full object-cover" />
+              <span className="text-sm font-semibold leading-tight">{name}</span>
+            </Link>
           ))}
-        </div>
-      </section>
+        </nav>
 
-      {/* ---------------- MÁS VENDIDOS ---------------- */}
-      <section className="bg-salupi-card/60 py-14">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="mb-8 flex items-center justify-center gap-3">
-            <BrandImg src="/salupi-logo-rosado.jpg" alt="Salupi" className="h-16 w-auto object-contain" hiddenIfMissing />
-            <h2 className="section-title">LOS MÁS VENDIDOS</h2>
+        {/* BANNERS */}
+        <section className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-[2fr_3fr] items-stretch overflow-hidden rounded-3xl bg-salupi-accent/70">
+            <img src={img('banner-productos')} alt="Ramo de rosas tejidas" loading="lazy" className="h-full w-full object-cover" />
+            <div className="p-5 text-center">
+              <h2 className="font-script text-3xl font-bold">Nuestros Productos Artesanales</h2>
+              <p className="my-3 text-sm">Diseños únicos, tejidos con amor para cada ocasión.</p>
+              <Link to="/catalogo" className="btn-primary">Ver Colección <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
           </div>
-          {featured.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {featured.map((p) => (
-                <ProductCard key={p.slug} product={p} />
+          <div className="grid grid-cols-[3fr_2fr] items-stretch overflow-hidden rounded-3xl bg-salupi-sage/50">
+            <div className="p-5 text-center">
+              <h2 className="font-script text-3xl font-bold">Insumos de Crochet</h2>
+              <p className="my-3 text-sm">Todo lo que necesitas para crear tus propios proyectos</p>
+              <Link to="/categoria/insumos" className="btn bg-salupi-olive text-white">Ver Insumos <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+            <img src={img('banner-insumos')} alt="Hilos y ganchillo" loading="lazy" className="h-full w-full object-cover" />
+          </div>
+        </section>
+
+        {/* DESTACADOS */}
+        <section className="grid gap-6 lg:grid-cols-2">
+          <div>
+            <Title>Productos Destacados</Title>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {featured.map(([p, image]) => (
+                <MiniCard key={p.slug} product={p} image={image} />
               ))}
             </div>
-          ) : (
-            <EmptyState title="Aún no hay destacados" message="Estamos preparando la vitrina. Muy pronto verás lo más pedido aquí." />
-          )}
-        </div>
-      </section>
-
-      {/* ---------------- OFERTAS ---------------- */}
-      <section className="mx-auto max-w-7xl px-4 py-14">
-        <div className="overflow-hidden rounded-2xl border border-salupi-accentDark/30 bg-salupi-accent/30 p-6 md:p-8">
-          <div className="mb-6 flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
-            <div>
-              <h2 className="section-title">20% de descuento</h2>
-              <p className="text-salupi-brown/90">En productos seleccionados · usa el cupón SALUPI20</p>
-            </div>
-            <BrandImg src="/salupi-icon.svg" alt="Salupi" className="h-16 w-auto object-contain" hiddenIfMissing />
           </div>
-          {onSale.length > 0 && (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {onSale.map((p) => (
-                <ProductCard key={p.slug} product={p} />
+          <div>
+            <Title>Insumos Destacados</Title>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {supplies.map((p) => (
+                <MiniCard key={p.slug} product={p} image={productImage(p)} />
               ))}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* ---------------- PERSONALIZAR ---------------- */}
-      <section id="personalizar" className="bg-salupi-card/60 py-14">
-        <div className="mx-auto max-w-3xl px-4 text-center">
-          <h2 className="section-title mb-2">Personaliza tu pedido</h2>
-          <p className="mb-5 text-salupi-brown/90">
-            Elige una base del catálogo y añade tus toques especiales. En cada producto puedes indicar color, dedicatoria y notas.
+        {/* BENEFICIOS */}
+        <ul className="grid grid-cols-2 gap-4 rounded-3xl bg-salupi-accent/70 p-5 lg:grid-cols-4">
+          {PERKS.map(([Icon, text]) => (
+            <li key={text} className="flex items-center gap-3 text-sm font-semibold">
+              <Icon size={34} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+              {text}
+            </li>
+          ))}
+        </ul>
+
+        {/* NOVEDADES + WHATSAPP */}
+        <section className="grid items-center gap-4 md:grid-cols-3">
+          <p className="text-center font-script text-4xl font-bold">
+            Tejemos sueños,<br />creamos sonrisas <Heart className="inline" size={24} aria-hidden="true" />
           </p>
-          <div className="flex justify-center">
-            <BrandImg src="/salupi-icon.svg" alt="Salupi" className="mb-5 h-24 w-auto object-contain" hiddenIfMissing />
+          <Newsletter />
+          <div className="rounded-3xl bg-salupi-sage/50 p-5 text-center">
+            <p className="mb-2 font-semibold">Pedidos por WhatsApp</p>
+            <a href={contactWhatsAppLink()} target="_blank" rel="noopener" className="btn bg-[#1e8a3a] text-white">
+              Escríbenos aquí <ArrowRight size={16} aria-hidden="true" />
+            </a>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link to="/catalogo" className="btn-primary">Elegir producto</Link>
-            <a href={contactWhatsAppLink()} target="_blank" rel="noopener" className="btn-outline">Hablar por WhatsApp</a>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- CONTACTO ---------------- */}
-      <section id="contacto" className="mx-auto max-w-7xl px-4 py-14">
-        <div className="card p-8 text-center">
-          <h2 className="section-title mb-4">¿Hablamos?</h2>
-          <BrandImg src="/salupi-logo.jpeg" alt="Salupi" className="mx-auto mb-4 h-16 w-auto object-contain" hiddenIfMissing />
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <a href={contactWhatsAppLink()} target="_blank" rel="noopener" className="btn-primary">WhatsApp</a>
-            <a href="https://www.instagram.com/salupicrochet/" target="_blank" rel="noopener" className="btn-outline">Instagram</a>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   )
 }

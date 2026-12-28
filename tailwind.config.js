@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Montserrat', 'system-ui', 'sans-serif'],
-        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+        sans: ['Poppins', 'system-ui', 'sans-serif'],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
         secondary: ['Lora', 'Georgia', 'serif'],
-        script: ['Brittany Signature', 'Brush Script MT', 'Segoe Script', 'cursive'],
+        script: ['Dancing Script', 'Brush Script MT', 'Segoe Script', 'cursive'],
       },
       colors: {
         // Paleta Salupi 2026 (valores ligados a tokens CSS):
@@ -23,6 +23,8 @@ export default {
           lavender: 'rgb(var(--lavender-rgb) / <alpha-value>)',
           beige: 'rgb(var(--beige-rgb) / <alpha-value>)',
           brown: 'rgb(var(--brown-rgb) / <alpha-value>)',
+          berry: 'rgb(var(--berry-rgb) / <alpha-value>)',
+          olive: 'rgb(var(--olive-rgb) / <alpha-value>)',
         },
         // tokens de diseño
         borderRadius: {

@@ -8,6 +8,7 @@ const ICONS = {
   flores: Flower2,
   grados: GraduationCap,
   natalicios: Baby,
+  insumos: Package,
   otros: Package,
 }
 

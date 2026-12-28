@@ -16,6 +16,7 @@ const Offers = lazy(() => import('./pages/Offers'))
 const CartPage = lazy(() => import('./pages/CartPage'))
 const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Legal = lazy(() => import('./pages/Legal'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function App() {
@@ -36,6 +37,8 @@ function App() {
               <Route path="/carrito" element={<CartPage />} />
               <Route path="/nosotros" element={<About />} />
               <Route path="/contacto" element={<Contact />} />
+              <Route path="/terminos" element={<Legal tipo="terminos" />} />
+              <Route path="/privacidad" element={<Legal tipo="privacidad" />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
