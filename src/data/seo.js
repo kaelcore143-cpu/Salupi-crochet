@@ -1,10 +1,11 @@
 import { CATEGORIES, getAllProducts, getProduct, productImage } from './index'
 
 const FIJAS = [
-  { ruta: '/', title: 'Salupi Crochet: amigurumis, flores y regalos tejidos a mano', description: 'Amigurumis, flores eternas, muñecos de grado, regalos para bebé e insumos de crochet. Hecho a mano en Colombia. Pide por WhatsApp.' },
+  { ruta: '/', title: 'Salupi Crochet: amigurumis y regalos tejidos en Medellín', description: 'Amigurumis, flores eternas, muñecos de grado, regalos para bebé e insumos de crochet. Hecho a mano en Medellín, envíos a todo el país.' },
   { ruta: '/catalogo', title: 'Productos tejidos a crochet hechos a mano', description: 'Amigurumis, flores eternas, regalos personalizados, bebés, graduados y hogar. Tejidos a mano por Salupi Crochet.' },
+  { ruta: '/trabajos', title: 'Trabajos en crochet hechos a mano en Medellín', description: 'Fotos de amigurumis, flores, muñecos de grado y regalos tejidos por Salupi Crochet. Escoge uno y pide uno parecido por WhatsApp.', imagen: '/fotos/conejita-tulipanes.jpg' },
   { ruta: '/nosotros', title: 'Sobre nosotros', description: 'Salupi Crochet nació del amor por los detalles y la magia de crear algo único con nuestras manos.' },
-  { ruta: '/contacto', title: 'Contacto y pedidos por WhatsApp', description: 'Escríbenos por WhatsApp o Instagram para pedir o cotizar tu tejido a crochet.' },
+  { ruta: '/contacto', title: 'Contacto y pedidos por WhatsApp', description: 'Pide o cotiza tu tejido a crochet por WhatsApp. Estamos en Medellín: pedidos en 3 a 5 días y envíos a todo el país.' },
   { ruta: '/terminos', title: 'Términos y Condiciones', description: 'Términos y condiciones de Salupi Crochet.' },
   { ruta: '/privacidad', title: 'Política de Privacidad', description: 'Política de privacidad de Salupi Crochet.' },
   { ruta: '/ofertas', title: 'Ofertas', description: 'Ofertas de Salupi Crochet.', noindex: true },
@@ -18,7 +19,7 @@ const deProducto = (p) => ({ ruta: `/producto/${p.slug}`, title: p.nombre, descr
 // Todas las páginas que se generan como HTML al compilar
 export const paginas = () => [
   ...FIJAS,
-  ...CATEGORIES.map((c) => ({ ruta: `/categoria/${c.id}`, title: c.title, description: `${c.descripcion} Pide por WhatsApp en Salupi Crochet.`, nombre: c.nombre })),
+  ...CATEGORIES.map((c) => ({ ruta: `/categoria/${c.id}`, title: c.title, description: `${c.descripcion} Hecho en Medellín, pide por WhatsApp.`, nombre: c.nombre })),
   ...getAllProducts().map(deProducto),
   NO_ENCONTRADA,
 ]

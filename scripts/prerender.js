@@ -22,6 +22,7 @@ function esquema(p) {
     name: 'Salupi Crochet',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo-192.png`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressRegion: 'Antioquia', addressCountry: 'CO' },
     sameAs: Object.values(REDES).filter(Boolean),
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: `+${WA_NUMBER}`, areaServed: 'CO', availableLanguage: 'es' },
   }]

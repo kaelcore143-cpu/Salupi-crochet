@@ -13,7 +13,7 @@
 @layer components {
   .caja { @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6; }
 
-  .btn { @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition; }
+  .btn { @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2 font-semibold transition; }
   .btn:hover:not(:disabled) { filter: brightness(0.93); }
   .btn:disabled { @apply cursor-not-allowed opacity-50; }
   .btn-primary { @apply btn bg-salupi-berry text-white; }

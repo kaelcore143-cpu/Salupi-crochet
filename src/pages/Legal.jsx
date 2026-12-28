@@ -6,7 +6,8 @@ const PAGES = {
     titulo: 'Términos y Condiciones',
     parrafos: [
       'Los pedidos se arman en el carrito y se confirman por WhatsApp. El sitio no procesa pagos.',
-      'El precio, la forma de pago, el tiempo de elaboración y el envío se acuerdan por WhatsApp antes de confirmar.',
+      'Los productos tienen precio fijo. El valor de los personalizados se cotiza y se acuerda por WhatsApp antes de confirmar.',
+      'El pago es por transferencia. Un pedido demora de 3 a 5 días; el valor del envío se confirma por WhatsApp según la ciudad.',
       'Cada pieza es tejida a mano, por lo que puede haber pequeñas diferencias frente a las fotos.',
     ],
   },

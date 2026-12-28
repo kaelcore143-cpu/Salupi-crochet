@@ -1,3 +1,5 @@
+import { SITE_URL } from '../data/negocio'
+
 export const WA_NUMBER = '573052782134'
 
 function encode(s) {
@@ -47,6 +49,11 @@ export function productWhatsAppLink(product, personalizacion) {
     { totals: null },
   )
   return whatsappLink(message)
+}
+
+// Trabajo de la galería: lleva el enlace de la foto para saber cuál le gustó
+export function trabajoWhatsAppLink(t) {
+  return whatsappLink(`Hola Salupi! Quiero uno así: ${t.titulo}.\n${SITE_URL}/fotos/${t.id}.jpg`)
 }
 
 // Contacto general

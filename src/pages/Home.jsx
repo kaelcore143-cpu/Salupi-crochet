@@ -5,6 +5,9 @@ import CategoryArches from '../components/CategoryArches'
 import Destacados from '../components/Destacados'
 import Hero from '../components/Hero'
 import Pieza from '../components/Pieza'
+import Preguntas from '../components/Preguntas'
+import Trabajos from '../components/Trabajos'
+import { TRABAJOS } from '../data/trabajos'
 import { PRODUCT_CATEGORIES, getFeatured } from '../data/index'
 import { contactWhatsAppLink, whatsappLink } from '../utils/whatsapp'
 
@@ -82,6 +85,15 @@ export default function Home() {
           />
         </div>
 
+        <section>
+          <div className="mb-6 text-center">
+            <h2 className="section-title">Trabajos que ya tejimos</h2>
+            <p className="mt-3">¿Te gusta alguno? Tócalo y pregúntanos por uno parecido.</p>
+          </div>
+          <Trabajos trabajos={TRABAJOS.slice(0, 4)} />
+          <div className="mt-7 text-center"><Link to="/trabajos" className="btn-outline">Ver todos los trabajos</Link></div>
+        </section>
+
         <ul className="grid grid-cols-2 gap-y-6 rounded-3xl bg-salupi-accent/50 px-4 py-6 lg:grid-cols-4 lg:divide-x lg:divide-salupi-accentDark/40">
           {PERKS.map(([Icon, a, b]) => (
             <li key={a} className="flex flex-col items-center justify-center gap-2 px-2 text-center sm:flex-row sm:gap-4 sm:text-left">
@@ -90,6 +102,15 @@ export default function Home() {
             </li>
           ))}
         </ul>
+
+        <section className="grid items-start gap-6 lg:grid-cols-[1fr_2fr] lg:gap-10">
+          <div className="text-center lg:pt-4 lg:text-left">
+            <h2 className="section-title">Preguntas frecuentes</h2>
+            <p className="mt-2">¿Te quedó otra duda? Te respondemos por WhatsApp.</p>
+            <a href={contactWhatsAppLink()} target="_blank" rel="noopener" className="btn-wa mt-5">Hacer una pregunta</a>
+          </div>
+          <Preguntas />
+        </section>
 
         <section className="grid items-center gap-6 lg:grid-cols-[1fr_1.35fr_1fr]">
           <p className="text-center font-script text-[2.6rem] leading-[1.05]">

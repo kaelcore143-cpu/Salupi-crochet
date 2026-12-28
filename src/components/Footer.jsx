@@ -28,6 +28,7 @@ export default function Footer() {
           <div className="text-center">
             <p className="font-script text-5xl leading-none">Salupi Crochet</p>
             <p className="mt-1 font-script text-2xl">Detalles tejidos que perduran</p>
+            <p className="mt-2">Medellín, Colombia</p>
           </div>
           <ul className="flex gap-2">
             {ICONOS.map(([n, url, icono]) => (

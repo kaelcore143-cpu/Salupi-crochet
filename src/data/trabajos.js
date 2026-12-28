@@ -1,0 +1,28 @@
+// Galería de trabajos ya hechos. NO son productos: no tienen precio ni se agregan al carrito.
+// [id de la foto en public/fotos, título, categoría]
+export const TRABAJOS = [
+  ['conejita-tulipanes', 'Conejita entre tulipanes', 'amigurumis'],
+  ['orquidea-azul', 'Orquídea azul en maceta', 'flores'],
+  ['graduado-caja-balon', 'Graduado en caja con balón', 'grados'],
+  ['corazon-osito', 'Caja corazón con osito y rosas', 'regalos'],
+  ['coneja-sentada', 'Coneja Rita con moño grande', 'amigurumis'],
+  ['ramo-girasoles', 'Ramo de girasoles con abeja', 'flores'],
+  ['graduada-girasoles', 'Graduada con girasoles y rosa', 'grados'],
+  ['perrito-osito-canasta', 'Perrito y osito en canasta', 'bebes'],
+  ['rosas-rojas-mariposas', 'Rosas rojas con mariposas doradas', 'regalos'],
+  ['lampara-muneca', 'Lámpara de flor con muñeca', 'amigurumis'],
+  ['canasta-flores', 'Canasta de rosas de colores', 'flores'],
+  ['graduada-flores-lila', 'Graduada con flores lila', 'grados'],
+  ['osito-gorros-rosados', 'Osito con canasta y gorros rosados', 'bebes'],
+  ['corazon-chocolates', 'Caja corazón con rosas y chocolates', 'regalos'],
+  ['conejita-rosas', 'Conejita sobre rosas fucsia', 'amigurumis'],
+  ['margaritas-maceta', 'Margaritas en maceta tejida', 'flores'],
+  ['perrito-gorros', 'Perrito con canasta y gorros', 'bebes'],
+  ['corazon-rosado', 'Caja corazón con rosas fucsia', 'regalos'],
+  ['osito-rosas-amarillas', 'Osito con rosas amarillas', 'amigurumis'],
+  ['orquideas-colores', 'Trío de orquídeas', 'flores'],
+  ['graduada-caja-girasol', 'Graduada en caja con girasol', 'grados'],
+  ['tulipanes-luces', 'Tulipanes rojos en caja con luces', 'regalos'],
+  ['ramo-lila-rosado', 'Ramo de rosas lila y rosadas', 'flores'],
+  ['rosas-fucsia', 'Rosas fucsia con moño', 'regalos'],
+].map(([id, titulo, categoria]) => ({ id, titulo, categoria }))

@@ -13,6 +13,7 @@ import Offers from './pages/Offers'
 import CartPage from './pages/CartPage'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import Works from './pages/Works'
 import Legal from './pages/Legal'
 import NotFound from './pages/NotFound'
 
@@ -33,6 +34,7 @@ function App() {
               <Route path="/ofertas" element={<Offers />} />
               <Route path="/carrito" element={<CartPage />} />
               <Route path="/nosotros" element={<About />} />
+              <Route path="/trabajos" element={<Works />} />
               <Route path="/contacto" element={<Contact />} />
               <Route path="/terminos" element={<Legal tipo="terminos" />} />
               <Route path="/privacidad" element={<Legal tipo="privacidad" />} />

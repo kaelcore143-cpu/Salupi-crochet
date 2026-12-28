@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
 import CategoryArches from '../components/CategoryArches'
 import EmptyState from '../components/EmptyState'
@@ -43,7 +43,10 @@ export default function Catalog() {
             title="Estamos preparando esta colección"
             message="Muy pronto verás los productos aquí. Mientras tanto, cuéntanos qué buscas y te ayudamos."
             action={
-              <a href={whatsappLink(`Hola Salupi! Me interesa: ${nombre}.`)} target="_blank" rel="noopener" className="btn-wa">Preguntar por WhatsApp</a>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a href={whatsappLink(`Hola Salupi! Me interesa: ${nombre}.`)} target="_blank" rel="noopener" className="btn-wa">Preguntar por WhatsApp</a>
+                <Link to="/trabajos" className="btn-outline">Ver trabajos hechos</Link>
+              </div>
             }
           />
         ) : (

@@ -16,7 +16,8 @@ const NAV = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/catalogo', label: 'Productos', children: PRODUCT_LINKS },
   { to: '/categoria/insumos', label: 'Insumos' },
-  { to: '/nosotros', label: 'Sobre Nosotros' },
+  { to: '/trabajos', label: 'Trabajos' },
+  { to: '/nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ]
 
@@ -57,7 +58,7 @@ export default function Navbar() {
               <img src="/logo-192.png" alt="" width="60" height="60" className="h-[3.75rem] w-[3.75rem] rounded-full" />
               <span className="font-script leading-none">
                 <span className="block text-[1.75rem]">Salupi Crochet</span>
-                <span className="mt-1 hidden text-lg sm:block">Detalles tejidos que perduran</span>
+                <span className="mt-1 hidden text-lg sm:block lg:hidden xl:block">Detalles tejidos que perduran</span>
               </span>
             </Link>
 
