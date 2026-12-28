@@ -1,16 +1,15 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { ShoppingCart, Menu, X, ChevronDown, Truck, Heart, ShieldCheck } from 'lucide-react'
-import { TOP_LEVEL_CATEGORIES } from '../data/index'
+import { PRODUCT_CATEGORIES, getOnSale } from '../data/index'
 import { useCart } from '../context/CartContext'
 import SearchBar from './SearchBar'
 import CartDrawer from './CartDrawer'
-import BrandImg from './BrandImg'
 
 const PRODUCT_LINKS = [
-  { to: '/catalogo', label: 'Todo el catálogo' },
-  ...TOP_LEVEL_CATEGORIES.filter((c) => c.id !== 'insumos').map((c) => ({ to: `/categoria/${c.id}`, label: c.nombre })),
-  { to: '/ofertas', label: 'Ofertas' },
+  { to: '/catalogo', label: 'Todos los productos' },
+  ...PRODUCT_CATEGORIES.map((c) => ({ to: `/categoria/${c.id}`, label: c.nombre })),
+  ...(getOnSale().length ? [{ to: '/ofertas', label: 'Ofertas' }] : []),
 ]
 
 const NAV = [
@@ -22,8 +21,8 @@ const NAV = [
 ]
 
 const linkCls = ({ isActive }) =>
-  `rounded-full px-3 py-1.5 text-sm transition-colors ${
-    isActive ? 'bg-salupi-accent/50 text-salupi-brown' : 'text-salupi-brown/90 hover:bg-salupi-accent/30 hover:text-salupi-brown'
+  `rounded-xl px-3 py-2 text-[0.95rem] font-semibold transition-colors ${
+    isActive ? 'bg-salupi-accent text-salupi-brown' : 'text-salupi-brown/90 hover:bg-salupi-accent/30 hover:text-salupi-brown'
   }`
 
 export default function Navbar() {
@@ -46,17 +45,20 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 bg-salupi-berry px-4 py-1.5 text-xs text-white">
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 bg-salupi-berry px-4 py-2 text-sm text-white">
         <span className="flex items-center gap-1.5"><Truck size={14} aria-hidden="true" /> Envíos a todo el país</span>
         <span className="flex items-center gap-1.5"><Heart size={14} aria-hidden="true" /> Hecho a mano con amor</span>
         <span className="flex items-center gap-1.5"><ShieldCheck size={14} aria-hidden="true" /> Compra segura</span>
       </div>
       <header className="sticky top-0 z-40 border-b border-salupi-brown/10 bg-salupi-bg/95 backdrop-blur">
-        <nav className="mx-auto max-w-6xl px-4 py-2">
+        <nav className="mx-auto max-w-[76rem] px-4 py-2">
           <div className="flex items-center gap-3">
             <Link to="/" className="flex shrink-0 items-center gap-2" onClick={() => setMenuOpen(false)}>
-              <BrandImg src="/salupi-logo.jpeg" alt="" className="h-12 w-12 rounded-full object-cover" hiddenIfMissing />
-              <span className="font-script text-2xl font-bold leading-none">Salupi Crochet</span>
+              <img src="/logo-192.png" alt="" width="60" height="60" className="h-[3.75rem] w-[3.75rem] rounded-full" />
+              <span className="font-script leading-none">
+                <span className="block text-[1.75rem]">Salupi Crochet</span>
+                <span className="mt-1 hidden text-lg sm:block">Detalles tejidos que perduran</span>
+              </span>
             </Link>
 
             <ul className="mx-auto hidden items-center gap-1 lg:flex">
@@ -123,7 +125,7 @@ export default function Navbar() {
               ))}
             </ul>
             <div className="mt-3 flex flex-wrap gap-1">
-              {TOP_LEVEL_CATEGORIES.map((c) => (
+              {PRODUCT_CATEGORIES.map((c) => (
                 <Link
                   key={c.id}
                   to={`/categoria/${c.id}`}

@@ -1,0 +1,20 @@
+// Recortes de trabajos reales (insumos y ovillo son ilustraciones). Decoración, no productos.
+export const PIEZAS = {
+  'graduado': [452, 760],
+  'graduada': [354, 760],
+  'coneja': [410, 760],
+  'rosas': [424, 460],
+  'orquidea': [509, 640],
+  'margaritas': [423, 560],
+  'rosas-fucsia': [560, 620],
+  'canasta': [541, 600],
+  'osito-gorros': [494, 560],
+  'perrito': [459, 600],
+  'zapaticos': [509, 340],
+  'corazon': [439, 420],
+  'lampara': [389, 520],
+  'caja-corazon': [373, 460],
+  'conejita': [390, 620],
+  'insumos': [788, 560],
+  'ovillo': [279, 260],
+}

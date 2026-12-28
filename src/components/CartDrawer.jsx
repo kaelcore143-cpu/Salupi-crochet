@@ -32,7 +32,7 @@ export default function CartDrawer({ open, onClose }) {
         aria-hidden={!open}
       >
         <div className="flex items-center justify-between border-b border-salupi-brown/10 px-5 py-4">
-          <p className="font-serif text-xl text-salupi-brown">🧶 Tu carrito</p>
+          <p className="font-semibold text-xl text-salupi-brown">Tu carrito</p>
           <button type="button" onClick={onClose} className="rounded-full p-1.5 hover:bg-salupi-accent/30" aria-label="Cerrar carrito">
             <X size={20} />
           </button>
@@ -40,7 +40,7 @@ export default function CartDrawer({ open, onClose }) {
 
         <div className="flex-1 overflow-auto px-5 py-4">
           {items.length === 0 ? (
-            <p className="py-10 text-center text-sm text-salupi-brown/90">Tu carrito está vacío</p>
+            <p className="py-10 text-center text-sm text-salupi-brown">Tu carrito está vacío</p>
           ) : (
             <ul className="space-y-4">
               {items.map((item) => (
@@ -49,7 +49,7 @@ export default function CartDrawer({ open, onClose }) {
                   <div className="flex-1">
                     <p className="font-medium leading-tight text-salupi-brown">{item.nombre}</p>
                     {item.personalizacion && <PersonalizationNote p={item.personalizacion} />}
-                    <p className="text-sm text-salupi-brown/90">
+                    <p className="text-sm text-salupi-brown">
                       {item.precio == null ? 'Consultar precio' : formatCOP(item.precio)}
                     </p>
                     <div className="mt-1 flex items-center gap-2">
@@ -58,7 +58,7 @@ export default function CartDrawer({ open, onClose }) {
                         <span className="min-w-[1.5rem] text-center text-sm">{item.cantidad}</span>
                         <button type="button" onClick={() => changeQty(item.key, 1)} className="inline-flex min-h-6 min-w-6 items-center justify-center px-2 py-1 text-salupi-brown" aria-label="Sumar">+</button>
                       </div>
-                      <button type="button" onClick={() => removeItem(item.key)} className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-lg text-salupi-brown/90 hover:underline" aria-label="Eliminar">
+                      <button type="button" onClick={() => removeItem(item.key)} className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-lg text-salupi-brown hover:underline" aria-label="Eliminar">
                         <Trash2 size={15} />
                       </button>
                     </div>
@@ -79,7 +79,7 @@ export default function CartDrawer({ open, onClose }) {
               <Row label="Subtotal" value={formatCOP(subtotal) || '$0'} />
               {discount > 0 && <Row label={`Descuento${coupon ? ` (${coupon.code})` : ''}`} value={`-${formatCOP(discount)}`} />}
               <Row label="Total estimado" value={formatCOP(total) || '$0'} bold />
-              {hasUnpriced && <p className="text-xs text-salupi-brown/90">Hay productos con precio a consultar.</p>}
+              {hasUnpriced && <p className="text-xs text-salupi-brown">Hay productos con precio a consultar.</p>}
             </div>
 
             <a
@@ -92,14 +92,14 @@ export default function CartDrawer({ open, onClose }) {
               Enviar pedido por WhatsApp
             </a>
             <div className="flex items-center justify-between text-xs">
-              <Link to="/carrito" onClick={onClose} className="text-salupi-brown/90 underline hover:underline">
+              <Link to="/carrito" onClick={onClose} className="text-salupi-brown underline hover:underline">
                 Ver carrito completo
               </Link>
-              <button type="button" onClick={clear} className="text-salupi-brown/90 hover:underline">
+              <button type="button" onClick={clear} className="text-salupi-brown hover:underline">
                 Vaciar carrito
               </button>
             </div>
-            <p className="text-center text-[11px] text-salupi-brown/90">({count} producto{count !== 1 ? 's' : ''})</p>
+            <p className="text-center text-[11px] text-salupi-brown">({count} producto{count !== 1 ? 's' : ''})</p>
           </div>
         )}
       </aside>
@@ -109,7 +109,7 @@ export default function CartDrawer({ open, onClose }) {
 
 function Row({ label, value, bold }) {
   return (
-    <div className={`flex justify-between ${bold ? 'text-base font-semibold text-salupi-brown' : 'text-salupi-brown/90'}`}>
+    <div className={`flex justify-between ${bold ? 'text-base font-semibold text-salupi-brown' : 'text-salupi-brown'}`}>
       <span>{label}</span>
       <span>{value}</span>
     </div>
@@ -122,5 +122,5 @@ function PersonalizationNote({ p }) {
   if (p.dedicatoria) parts.push(`Dedicatoria: ${p.dedicatoria}`)
   if (p.notas) parts.push(`Notas: ${p.notas}`)
   if (!parts.length) return null
-  return <p className="mt-0.5 text-xs text-salupi-brown/90">{parts.join(' · ')}</p>
+  return <p className="mt-0.5 text-xs text-salupi-brown">{parts.join(' · ')}</p>
 }

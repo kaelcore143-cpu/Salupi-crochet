@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { findCoupon } from '../data/coupons'
+import { findCoupon, getProduct } from '../data/index'
 
 const CART_KEY = 'salupi_carrito' // misma clave que el sitio original
 
@@ -8,7 +8,8 @@ const CartContext = createContext(null)
 function readCart() {
   try {
     const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]')
-    return Array.isArray(raw) ? raw : []
+    // descarta lo que ya no existe en el catálogo
+    return Array.isArray(raw) ? raw.filter((i) => getProduct(i.slug)) : []
   } catch {
     return []
   }
@@ -16,16 +17,24 @@ function readCart() {
 
 // item: { key, slug, nombre, imagen, precio, cantidad, personalizacion }
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(readCart)
+  const [items, setItems] = useState([])
+  const [listo, setListo] = useState(false)
   const [coupon, setCoupon] = useState(null) // cupón aplicado
 
+  // se lee tras montar para coincidir con el HTML generado
   useEffect(() => {
+    setItems(readCart())
+    setListo(true)
+  }, [])
+
+  useEffect(() => {
+    if (!listo) return
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(items))
     } catch {
       /* noop */
     }
-  }, [items])
+  }, [items, listo])
 
   const addItem = useCallback((item, qty = 1) => {
     const key =

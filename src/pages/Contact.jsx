@@ -1,33 +1,22 @@
-import { MessageCircle, Instagram } from 'lucide-react'
-import useSeo from '../hooks/useSeo'
+import { Instagram } from 'lucide-react'
 import Breadcrumbs from '../components/Breadcrumbs'
-import BrandImg from '../components/BrandImg'
+import Pieza from '../components/Pieza'
+import { REDES } from '../data/negocio'
 import { contactWhatsAppLink } from '../utils/whatsapp'
 
 export default function Contact() {
-  useSeo({ title: 'Contacto', description: '¿Hablamos? Escríbenos por WhatsApp o Instagram.' })
-
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <Breadcrumbs items={[{ label: 'Contacto' }]} />
-
-      <div className="card p-8 text-center">
-        <h1 className="section-title mb-2">¿Hablamos?</h1>
-        <p className="mb-6 text-salupi-brown/90">
-          ¿Tienes una idea, quieres personalizar un pedido o consultar un precio? Escríbenos.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a href={contactWhatsAppLink()} target="_blank" rel="noopener" className="btn-primary">
-            <MessageCircle size={18} /> WhatsApp
-          </a>
-          <a href="https://www.instagram.com/salupicrochet/" target="_blank" rel="noopener" className="btn-outline">
-            <Instagram size={18} /> Instagram
-          </a>
-        </div>
-        <div className="mt-6 flex justify-center">
-          <BrandImg src="/salupi-logo-rosado.jpg" alt="Salupi" className="h-24 w-auto object-contain" hiddenIfMissing />
+    <div className="caja grid items-center gap-10 py-10 md:grid-cols-[3fr_2fr]">
+      <div>
+        <Breadcrumbs items={[{ label: 'Contacto' }]} />
+        <h1 className="font-script text-5xl leading-none sm:text-6xl">¿Hablamos?</h1>
+        <p className="mt-4 max-w-md text-lg">¿Tienes una idea, quieres personalizar un pedido o consultar un precio? Escríbenos por WhatsApp.</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href={contactWhatsAppLink()} target="_blank" rel="noopener" className="btn-wa px-7 text-base">Escribir por WhatsApp</a>
+          <a href={REDES.instagram} target="_blank" rel="noopener" className="btn-outline px-6 text-base"><Instagram size={18} aria-hidden="true" /> Instagram</a>
         </div>
       </div>
+      <Pieza id="perrito" prioridad className="mx-auto h-80 w-auto" />
     </div>
   )
 }

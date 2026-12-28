@@ -14,15 +14,22 @@ function readReviews() {
 
 // reseña: { id, author, rating (1..5), comment, date }
 export function ReviewsProvider({ children }) {
-  const [reviews, setReviews] = useState(readReviews)
+  const [reviews, setReviews] = useState({})
+  const [listo, setListo] = useState(false)
 
   useEffect(() => {
+    setReviews(readReviews())
+    setListo(true)
+  }, [])
+
+  useEffect(() => {
+    if (!listo) return
     try {
       localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews))
     } catch {
       /* noop */
     }
-  }, [reviews])
+  }, [reviews, listo])
 
   const addReview = useCallback((slug, { author, rating, comment }) => {
     const entry = {

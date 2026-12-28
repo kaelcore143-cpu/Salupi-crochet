@@ -1,4 +1,3 @@
-import useSeo from '../hooks/useSeo'
 import Breadcrumbs from '../components/Breadcrumbs'
 
 // Borrador: describe solo cómo funciona el sitio hoy. La dueña debe revisarlo.
@@ -23,7 +22,6 @@ const PAGES = {
 
 export default function Legal({ tipo }) {
   const { titulo, parrafos } = PAGES[tipo]
-  useSeo({ title: titulo, description: `${titulo} de Salupi Crochet.` })
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">

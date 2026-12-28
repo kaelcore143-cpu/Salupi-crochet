@@ -24,7 +24,7 @@ export default function CouponInput() {
         <span className="flex items-center gap-2 text-salupi-brown">
           <Tag size={15} /> {coupon.code} · {coupon.description}
         </span>
-        <button type="button" onClick={removeCoupon} className="inline-flex min-h-6 items-center text-xs text-salupi-brown/90 underline hover:underline">
+        <button type="button" onClick={removeCoupon} className="inline-flex min-h-6 items-center text-xs text-salupi-brown underline hover:underline">
           Quitar
         </button>
       </div>
@@ -47,7 +47,7 @@ export default function CouponInput() {
         </button>
       </div>
       {msg && (
-        <p role={msg.type === 'err' ? 'alert' : 'status'} className={`text-xs ${msg.type === 'ok' ? 'text-salupi-brown/90' : 'font-semibold text-salupi-brown'}`}>
+        <p role={msg.type === 'err' ? 'alert' : 'status'} className={`text-xs ${msg.type === 'ok' ? 'text-salupi-brown' : 'font-semibold text-salupi-brown'}`}>
           {msg.text}
         </p>
       )}

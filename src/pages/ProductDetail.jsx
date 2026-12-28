@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react'
-import useSeo from '../hooks/useSeo'
 import Breadcrumbs from '../components/Breadcrumbs'
 import ProductCard from '../components/ProductCard'
 import ProductImage from '../components/ProductImage'
@@ -30,12 +29,6 @@ export default function ProductDetail() {
   const [personalizacion, setPersonalizacion] = useState({ color: '', dedicatoria: '', notas: '' })
   const { getAverage } = useReviews()
 
-  // useSeo es un hook: va ANTES de cualquier return anticipado
-  useSeo({
-    title: product?.nombre,
-    description: product?.descripcion,
-    image: product ? productImage(product) : undefined,
-  })
 
   if (!product) return <NotFound />
 
@@ -58,10 +51,10 @@ export default function ProductDetail() {
     personalizationPayload && Object.values(personalizationPayload).some(Boolean) ? personalizationPayload : null
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className="caja py-8">
       <Breadcrumbs
         items={[
-          { label: 'Catálogo', to: '/catalogo' },
+          { label: 'Productos', to: '/catalogo' },
           ...(category ? [{ label: category.nombre, to: `/categoria/${category.id}` }] : []),
           { label: product.nombre },
         ]}
@@ -77,7 +70,7 @@ export default function ProductDetail() {
                 <button
                   type="button"
                   onClick={() => setImgIndex((i) => (i - 1 + images.length) % images.length)}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-salupi-card/90 p-1.5 shadow hover:bg-salupi-card"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-salupi-card p-1.5 shadow hover:bg-salupi-card"
                   aria-label="Imagen anterior"
                 >
                   <ChevronLeft size={20} />
@@ -85,7 +78,7 @@ export default function ProductDetail() {
                 <button
                   type="button"
                   onClick={() => setImgIndex((i) => (i + 1) % images.length)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-salupi-card/90 p-1.5 shadow hover:bg-salupi-card"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-salupi-card p-1.5 shadow hover:bg-salupi-card"
                   aria-label="Imagen siguiente"
                 >
                   <ChevronRight size={20} />
@@ -125,28 +118,28 @@ export default function ProductDetail() {
             )}
           </div>
 
-          {product.descripcion && <p className="mt-4 text-salupi-brown/90">{product.descripcion}</p>}
+          {product.descripcion && <p className="mt-4 text-salupi-brown">{product.descripcion}</p>}
 
           {/* precio */}
           <div className="mt-5 flex items-baseline gap-3">
-            <span className={`font-serif ${product.precio == null ? 'text-xl' : 'text-3xl'}`}>
+            <span className={`font-semibold ${product.precio == null ? 'text-xl' : 'text-3xl'}`}>
               {priceLabel(product)}
             </span>
-            {sale && <span className="text-salupi-brown/90 line-through">{priceLabel({ precio: product.precioAntes })}</span>}
+            {sale && <span className="text-salupi-brown line-through">{priceLabel({ precio: product.precioAntes })}</span>}
             {sale && <span className="rounded-full bg-salupi-brown px-2 py-0.5 text-xs font-semibold text-white">-{discountPct(product)}%</span>}
           </div>
 
           {/* stock */}
-          <p className="mt-1 text-sm text-salupi-brown/90">
+          <p className="mt-1 text-sm text-salupi-brown">
             {product.stock == null ? 'Hecho a pedido' : product.stock > 0 ? `${product.stock} disponibles` : 'Agotado'}
           </p>
 
           {/* personalización */}
           {product.personalizable && (
             <fieldset className="card mt-5 space-y-3 p-4">
-              <legend className="px-1 font-serif text-base text-salupi-brown">Personaliza tu pedido</legend>
+              <legend className="px-1 font-semibold text-base text-salupi-brown">Personaliza tu pedido</legend>
               <div>
-                <label htmlFor="pd-color" className="mb-1 block text-sm text-salupi-brown/90">Color principal</label>
+                <label htmlFor="pd-color" className="mb-1 block text-sm text-salupi-brown">Color principal</label>
                 <input
                   id="pd-color"
                   type="text"
@@ -157,7 +150,7 @@ export default function ProductDetail() {
                 />
               </div>
               <div>
-                <label htmlFor="pd-dedicatoria" className="mb-1 block text-sm text-salupi-brown/90">Dedicatoria</label>
+                <label htmlFor="pd-dedicatoria" className="mb-1 block text-sm text-salupi-brown">Dedicatoria</label>
                 <input
                   id="pd-dedicatoria"
                   type="text"
@@ -168,7 +161,7 @@ export default function ProductDetail() {
                 />
               </div>
               <div>
-                <label htmlFor="pd-notas" className="mb-1 block text-sm text-salupi-brown/90">Notas adicionales</label>
+                <label htmlFor="pd-notas" className="mb-1 block text-sm text-salupi-brown">Notas adicionales</label>
                 <textarea
                   id="pd-notas"
                   value={personalizacion.notas}

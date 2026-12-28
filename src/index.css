@@ -2,189 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Paleta Salupi 2026 */
-  --bg: #FDF1F1;
-  --accent: #F7CBD5;
-  --accent-2: #E49BAE;
-  --sage: #C2CBAD;    /* Verde salvia */
-  --lavender: #D1C5D9;/* Lavanda / Lila palido */
-  --beige: #B89981;   /* Marron claro / Taupe */
-  --brown: #56232F;
-  --berry: #A8456A;   /* botones principales */
-  --berry-rgb: 168 69 106;
-  --olive-rgb: 101 107 58;
-  --card: #FFFFFF;    /* superficie de tarjetas */
-  /* canales RGB para modificadores de opacion en Tailwind */
-  --bg-rgb: 253 241 241;
-  --card-rgb: 255 255 255;
-  --accent-rgb: 247 203 213;
-  --accent-2-rgb: 228 155 174;
-  --sage-rgb: 194 203 173;
-  --lavender-rgb: 209 197 217;
-  --beige-rgb: 184 153 129;
-  --brown-rgb: 86 35 47;
-
-  /* ---- tokens de diseño ---- */
-  /* tipografía */
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Poppins', system-ui, sans-serif;
-  --font-secondary: 'Lora', Georgia, serif;
-  --font-script: 'Dancing Script', 'Brush Script MT', 'Segoe Script', cursive;
-  /* espaciado base 4px */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  /* bordes */
-  --radius-sm: 0.5rem;
-  --radius: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-full: 9999px;
-  /* sombras */
-  --shadow-sm: 0 1px 2px rgba(86, 35, 47, 0.08);
-  --shadow: 0 4px 14px rgba(86, 35, 47, 0.10);
-  --shadow-lg: 0 12px 32px rgba(86, 35, 47, 0.16);
-  /* color de foco / acento */
-  --focus-ring: var(--accent-2);
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply overflow-x-hidden bg-salupi-bg font-sans text-salupi-brown antialiased; line-height: 1.55; }
+  h1, h2 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #b04c67; outline-offset: 2px; }
+  footer :focus-visible { outline-color: #fff; }
 }
-
-html {
-  scroll-behavior: smooth;
-  /* compensar header fijo al navegar por anclas */
-  scroll-padding-top: 6rem;
-}
-
-body {
-  font-family: 'Poppins', system-ui, sans-serif;
-  font-weight: 300;
-  font-size: 16px;
-  line-height: 1.6;
-  background-color: var(--bg);
-  color: var(--brown);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: 'Playfair Display', Georgia, serif;
-  color: var(--brown);
-  line-height: 1.15;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--brown);
-}
-
-/* accesibilidad: foco visible */
-:focus-visible {
-  outline: 2px solid var(--accent-2);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-
-
-
-/* patrón de fondo para hero y footer */
-.bg-pattern {
-  background-image:
-    linear-gradient(var(--pattern-overlay, rgba(253, 241, 241, 0.4)), var(--pattern-overlay, rgba(253, 241, 241, 0.4))),
-    url('/hero-pattern.svg');
-  background-size: auto, 60px 60px;
-  background-repeat: no-repeat, repeat;
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-.skeleton {
-  border-radius: var(--radius, 0.75rem);
-  background-color: color-mix(in srgb, var(--brown) 8%, transparent);
-  background-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--card) 70%, transparent) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .skeleton { animation: none; }
-}
-
-/* fondo con patrón (seamless) + capa de transparencia para legibilidad */
-
-
 
 @layer components {
-  /* ---------- Botones (mismo lenguaje + estados hover/focus/active/disabled) ---------- */
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-sans text-sm font-medium
-      transition-all duration-200;
-    min-height: 2.75rem; /* área táctil ≥44px */
-  }
-  .btn:hover:not(:disabled) { transform: translateY(-1px); }
-  .btn:active:not(:disabled) { transform: translateY(0); }
-  .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-  .btn:disabled { @apply cursor-not-allowed opacity-50; transform: none; }
+  .caja { @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6; }
 
-  .btn-primary {
-    @apply btn bg-salupi-berry text-white;
-    box-shadow: var(--shadow-sm);
-  }
-  .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow); }
-  .btn-brown {
-    @apply btn bg-salupi-brown text-white;
-  }
-  .btn-brown:hover:not(:disabled) { opacity: 0.9; }
-  .btn-outline {
-    @apply btn border border-salupi-brown/30 bg-salupi-card text-salupi-brown;
-  }
-  .btn-outline:hover:not(:disabled) { @apply border-salupi-brown; background-color: color-mix(in srgb, var(--accent) 25%, transparent); }
-  .btn-ghost {
-    @apply btn text-salupi-brown;
-  }
-  .btn-ghost:hover:not(:disabled) { background-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .btn { @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition; }
+  .btn:hover:not(:disabled) { filter: brightness(0.93); }
+  .btn:disabled { @apply cursor-not-allowed opacity-50; }
+  .btn-primary { @apply btn bg-salupi-berry text-white; }
+  .btn-wa { @apply btn bg-[#1e7f36] text-white; }
+  .btn-outline { @apply btn border-2 border-salupi-berry/60 bg-salupi-card; }
 
-  /* ---------- Card ---------- */
-  .card {
-    @apply rounded-2xl bg-salupi-card transition-shadow duration-200;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid color-mix(in srgb, var(--brown) 8%, transparent);
-  }
-  .card:hover { box-shadow: var(--shadow); }
+  .card { @apply rounded-2xl bg-salupi-card; border: 1px solid #f6d5d6; box-shadow: 0 6px 18px -8px rgb(134 61 80 / 0.28); }
+  .field { @apply min-h-[2.75rem] w-full rounded-xl border border-salupi-berry/40 bg-white px-3 py-2; }
+  .section-title { @apply font-script text-4xl leading-tight sm:text-5xl; }
+  .chip { @apply inline-flex items-center rounded-full border border-salupi-berry/30 bg-salupi-card px-3 py-1 text-sm font-medium; }
+  .skeleton { @apply bg-salupi-accent/30; }
 
-  /* ---------- Campos (inputs/textarea/select) ---------- */
-  .field {
-    @apply w-full rounded-xl border border-salupi-brown/20 bg-salupi-card px-3 py-2 text-sm text-salupi-brown;
-    min-height: 2.75rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .field::placeholder { color: color-mix(in srgb, var(--brown) 80%, transparent); }
-  .field:hover { @apply border-salupi-brown/40; }
-  .field:focus-visible { outline: none; @apply border-salupi-brown/50; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 35%, transparent); }
-  .field:disabled { @apply cursor-not-allowed opacity-50; }
+  .hero { background: radial-gradient(90% 90% at 75% 35%, #fff3ef 0%, #ffe3e1 45%, #fbcfd2 100%); }
+  /* mesa donde se apoyan las piezas */
+  .mesa { position: absolute; inset: auto 2% 0; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, #dba08c 0%, #ecbcae 55%, transparent 100%); opacity: 0.75; }
+  .pieza { filter: drop-shadow(0 6px 8px rgb(74 38 32 / 0.22)); }
+  .flecha { @apply flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-salupi-accent; }
 
-  /* ---------- Modal / drawer ---------- */
-  .modal-overlay { @apply fixed inset-0 z-50; background-color: color-mix(in srgb, var(--brown) 30%, transparent); }
-  .modal-panel { @apply rounded-2xl bg-salupi-card; box-shadow: var(--shadow-lg); border: 1px solid color-mix(in srgb, var(--brown) 10%, transparent); }
-
-  /* ---------- Tipografía / utilidades ---------- */
-  .section-title { @apply font-serif text-3xl font-semibold text-salupi-brown md:text-4xl; }
-  .chip {
-    @apply inline-flex items-center rounded-full border border-salupi-brown/15 bg-salupi-card px-3 py-1
-      text-xs font-medium text-salupi-brown;
+  /* arco de categoría: el borde del color de la página forma la ondulación sobre el hero */
+  .arco {
+    @apply block h-full rounded-b-2xl px-2 pb-3 pt-6 text-center;
+    border-top-left-radius: 50% 5.5rem; border-top-right-radius: 50% 5.5rem;
+    background: linear-gradient(#fbcdd2, #fde3e2);
+    box-shadow: 0 0 0 0.55rem #fef4f2;
   }
+  .arco:focus-visible { outline-offset: -4px; }
+
+  .panel { @apply flex min-h-[15rem] items-center gap-3 rounded-3xl px-4 sm:px-6; }
+
+  /* pespunte, como una costura */
+  .puntada { border: 2px dashed rgb(214 97 126 / 0.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }

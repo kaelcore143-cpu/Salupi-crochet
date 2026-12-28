@@ -30,7 +30,7 @@ export default function StarRating({ value = 0, count = 0, onChange, size = 16, 
         })}
       </div>
       {showCount && !onChange && count > 0 && (
-        <span className="text-xs text-salupi-brown/90">({count})</span>
+        <span className="text-xs text-salupi-brown">({count})</span>
       )}
     </div>
   )

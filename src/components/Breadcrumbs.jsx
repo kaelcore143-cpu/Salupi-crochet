@@ -4,7 +4,7 @@ import { ChevronRight, Home } from 'lucide-react'
 // items: [{ label, to? }]
 export default function Breadcrumbs({ items = [] }) {
   return (
-    <nav aria-label="Migas de pan" className="mb-4 text-sm text-salupi-brown/90">
+    <nav aria-label="Migas de pan" className="mb-4 text-sm text-salupi-brown">
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <Link to="/" className="inline-flex items-center gap-1 hover:underline" aria-label="Inicio">

@@ -31,13 +31,13 @@ export default function ProductCard({ product }) {
       </Link>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="font-serif text-lg leading-tight text-salupi-brown">
+        <h3 className="font-semibold text-lg leading-tight text-salupi-brown">
           <Link to={`/producto/${product.slug}`} className="hover:underline">
             {product.nombre}
           </Link>
         </h3>
 
-        {product.descripcion && <p className="line-clamp-2 text-sm text-salupi-brown/90">{product.descripcion}</p>}
+        {product.descripcion && <p className="line-clamp-2 text-sm text-salupi-brown">{product.descripcion}</p>}
 
         <div className="mt-1">
           <StarRating value={average} count={count} size={14} />
@@ -48,7 +48,7 @@ export default function ProductCard({ product }) {
             <span className={`font-semibold ${product.precio == null ? 'text-sm italic' : 'text-lg'}`}>
               {priceLabel(product)}
             </span>
-            {sale && <span className="text-sm text-salupi-brown/90 line-through">{priceLabel({ precio: product.precioAntes })}</span>}
+            {sale && <span className="text-sm text-salupi-brown line-through">{priceLabel({ precio: product.precioAntes })}</span>}
           </div>
         </div>
 

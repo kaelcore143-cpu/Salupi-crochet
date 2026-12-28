@@ -44,7 +44,7 @@ export default function SearchBar({ className = '', onDone }) {
     <div ref={ref} className={`relative ${className}`}>
       <form onSubmit={onSubmit} role="search">
         <div className="flex items-center rounded-full border border-salupi-brown/20 bg-salupi-card px-3 py-2 focus-within:border-salupi-brown/50">
-          <Search size={18} className="text-salupi-brown/90" />
+          <Search size={18} className="text-salupi-brown" />
           <input
             type="search"
             value={q}

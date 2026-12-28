@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { SearchX } from 'lucide-react'
-import useSeo from '../hooks/useSeo'
 import Breadcrumbs from '../components/Breadcrumbs'
 import ProductCard from '../components/ProductCard'
 import EmptyState from '../components/EmptyState'
@@ -14,16 +13,15 @@ export default function Search() {
 
   const results = useMemo(() => filterSortProducts(searchProducts(q), { sort }), [q, sort])
 
-  useSeo({ title: q ? `Buscar: ${q}` : 'Buscar', description: `Resultados para "${q}".` })
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <Breadcrumbs items={[{ label: 'Catálogo', to: '/catalogo' }, { label: `Buscar: ${q}` }]} />
+    <div className="caja py-8">
+      <Breadcrumbs items={[{ label: 'Productos', to: '/catalogo' }, { label: `Buscar: ${q}` }]} />
 
       <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="section-title">Resultados para «{q}»</h1>
-          <p className="text-sm text-salupi-brown/90">
+          <p className="text-sm text-salupi-brown">
             {results.length} producto{results.length !== 1 ? 's' : ''} encontrado{results.length !== 1 ? 's' : ''}
           </p>
         </div>

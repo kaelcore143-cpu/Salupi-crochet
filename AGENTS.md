@@ -1,40 +1,29 @@
 # AGENTS.md
 
-## Project
+## Proyecto
 
-Single-seller e-commerce SPA for "Salupi Crochet" (handmade amigurumi shop).
-Arquitectura clonada de `apice-web`. Deployed via GitHub Pages (Actions) from `main`
-to `salupicrochet.com` (`public/CNAME`, repo `kaelcore143-cpu/Salupi-crochet`).
+Tienda de Salupi Crochet (tejidos hechos a mano). El pedido se cierra por WhatsApp; no hay pagos ni backend.
+Se publica en `salupicrochet.com` con GitHub Pages al hacer push a `main`.
+**El catálogo está vacío a propósito** hasta tener productos reales.
 
-## Stack
+## Stack y comandos
 
-- Vite 5 + React 18 + React Router 6 (SPA) + Tailwind CSS 3 + lucide-react
-- Type: `"type": "module"`
+Vite 5 + React 18 + React Router 6 + Tailwind 3. Al compilar se genera un HTML por página (`scripts/prerender.js`).
 
-## Commands
+- `npm install` / `npm run dev` / `npm run build` (en Windows, `npm.cmd` si PowerShell bloquea `npm`)
+- `npm run foto -- "Flores/original.jpg" id-de-foto`: crea versiones livianas en `public/fotos/`
 
-- `npm install` — install deps
-- `npm run dev` — dev server `http://localhost:5173`
-- `npm run build` — production build to `/dist`
-- `npm run preview` — preview build
-- No tests/linter configured. Deploy = push to `main` (`.github/workflows/deploy.yml`, Node 20).
+## Estructura
 
-On Windows, use `npm.cmd` if `npm.ps1` is blocked by execution policy.
+- `src/data/products.js`: catálogo, con un ejemplo comentado. `destacado: true` lo muestra en la portada.
+- `src/data/categories.js`: categorías, textos y título para Google.
+- `src/data/negocio.js`: enlaces de redes; una red sin enlace no se muestra.
+- `src/data/seo.js`: título y descripción de cada página.
+- `public/piezas/`: recortes decorativos de trabajos reales (insumos y ovillo son ilustraciones).
 
-## Structure
+## Reglas
 
-- `src/data/products.js` — product catalog (`PRODUCTS`); add products here
-- `src/data/categories.js`, `src/data/coupons.js`, `src/data/index.js` — data layer; UI imports ONLY from `data/index.js`
-- `src/pages/` — routes wired in `src/App.jsx`
-- `src/components/`, `src/context/`, `src/hooks/`, `src/utils/`
-- `public/` — flat URL static assets; `CNAME`, `404.html`, `favicon.svg`, `salupi-placeholder.svg`
-
-## Conventions
-
-- Cart `localStorage` key `salupi_carrito`; reviews `salupi_resenas`. WhatsApp number `573052782134`.
-- Checkout is WhatsApp; no backend/payments.
-- `precio` = integer COP or `null` ("Consultar precio"). No fabricated prices — leave `null` until confirmed.
-- Spanish UI copy.
-- **Images are NOT from the old repo.** New photos go in `public/` (flat URLs); `public/` is copied verbatim to `dist`.
-- Do NOT use old palette (`#7a4b57`, `#5a3d47`, `#ff8fab`, `#ff6f91`, `#ffd9e2`).
-- SPA on GitHub Pages needs `public/404.html` + restore script in `index.html`; `vite.config.js` `base: '/'`.
+- No inventar productos, precios, reseñas ni descuentos. `precio: null` muestra "Consultar precio".
+- Las fotos originales pesan 2-4 MB: nunca copiarlas a `public/`, usar `npm run foto`.
+- Carrito en `localStorage` `salupi_carrito`; reseñas en `salupi_resenas`. WhatsApp `573052782134`.
+- Textos en español, tuteo.

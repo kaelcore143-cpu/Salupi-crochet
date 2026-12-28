@@ -1,10 +1,10 @@
 // Capa de acceso a datos. La UI consume SOLO esto; la fuente (archivos, CMS,
 // backend) puede cambiar sin tocar los componentes.
 import { PRODUCTS, PLACEHOLDER_IMAGE } from './products'
-import { CATEGORIES, TOP_LEVEL_CATEGORIES, getCategory } from './categories'
+import { CATEGORIES, PRODUCT_CATEGORIES, getCategory } from './categories'
 import { COUPONS, findCoupon } from './coupons'
 
-export { CATEGORIES, TOP_LEVEL_CATEGORIES, getCategory, COUPONS, findCoupon, PLACEHOLDER_IMAGE }
+export { CATEGORIES, PRODUCT_CATEGORIES, getCategory, COUPONS, findCoupon, PLACEHOLDER_IMAGE }
 
 // ---------- utilidades de texto ----------
 export function normalize(str = '') {
@@ -35,18 +35,13 @@ export function getAllProducts() {
   return PRODUCTS
 }
 
-// versión async (misma fuente local) para hooks con estado de carga/skeleton
-export async function loadProducts(categoryId) {
-  const all = getAllProducts()
-  return categoryId ? getByCategory(categoryId) : all
-}
-
 export function getProduct(slug) {
   return PRODUCTS.find((p) => p.slug === slug) || null
 }
 
-export function getFeatured(limit = 4) {
-  return PRODUCTS.filter((p) => p.destacado).slice(0, limit)
+// categoria null = productos tejidos (todo menos insumos)
+export function getFeatured(limit = 4, categoria = null) {
+  return PRODUCTS.filter((p) => p.destacado && (categoria ? p.categoria === categoria : p.categoria !== 'insumos')).slice(0, limit)
 }
 
 export function getOnSale(limit) {
@@ -55,7 +50,6 @@ export function getOnSale(limit) {
 }
 
 export function getByCategory(categoryId) {
-  if (categoryId === 'ropa-para-bebes') return PRODUCTS.filter((p) => p.subcategoria === 'ropa-para-bebes')
   return PRODUCTS.filter((p) => p.categoria === categoryId || p.subcategoria === categoryId)
 }
 

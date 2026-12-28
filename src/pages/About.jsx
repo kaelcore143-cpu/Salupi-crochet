@@ -1,57 +1,21 @@
-import useSeo from '../hooks/useSeo'
+import { Link } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
-import BrandImg from '../components/BrandImg'
-
-const TIMELINE = [
-  { icon: '/lana.svg', alt: 'Lana', titulo: 'Inicio del sueño', dataImg: '/salupi-logo-rosado.jpg' },
-  { icon: '/flor.svg', alt: 'Flor', titulo: 'Primer muñeco', dataImg: '/salupi-logo-rosado.jpg' },
-  { icon: '/corazon.svg', alt: 'Corazón', titulo: 'Primer cliente', dataImg: '/salupi-logo-rosado.jpg' },
-  { icon: '/salupi-logo-rosado.jpg', alt: 'Salupi', titulo: 'Hoy comunidad', dataImg: '/salupi-logo-rosado.jpg' },
-]
+import Pieza from '../components/Pieza'
 
 export default function About() {
-  useSeo({ title: 'Nuestra historia', description: 'Salupi Crochet nació del amor por los detalles, la paciencia y la magia de crear algo único con nuestras propias manos.' })
-
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
-      <Breadcrumbs items={[{ label: 'Nuestra historia' }]} />
-
-      <div className="mb-8 flex items-center gap-4">
-        <BrandImg src="/salupi-icon.svg" alt="Salupi" className="h-20 w-auto object-contain" hiddenIfMissing />
-        <h1 className="section-title">Nuestra historia</h1>
-      </div>
-
-      <div className="grid items-start gap-8 md:grid-cols-2">
-        <BrandImg src="/salupi-logo.jpeg" alt="Salupi tejiendo" className="mx-auto w-full max-w-xs object-contain" hiddenIfMissing />
-        <div>
-          <p className="text-salupi-brown/90">
-            Salupi Crochet nació del amor por los detalles, la paciencia y la magia de crear algo único con nuestras
-            propias manos. Cada puntada era una forma de expresión, una manera de transformar simples materiales en
-            piezas llenas de vida.
-          </p>
-          <p className="mt-4 text-lg font-medium text-salupi-brown">Cuentos que cobran vida. Cada creación tiene historia.</p>
+    <div className="caja grid items-center gap-10 py-10 md:grid-cols-[3fr_2fr]">
+      <div>
+        <Breadcrumbs items={[{ label: 'Sobre Nosotros' }]} />
+        <h1 className="font-script text-5xl leading-none sm:text-6xl">Sobre Nosotros</h1>
+        <div className="mt-5 max-w-prose space-y-4 text-lg">
+          <p>Salupi Crochet nació del amor por los detalles, la paciencia y la magia de crear algo único con nuestras propias manos.</p>
+          <p>Cada puntada era una forma de expresión, una manera de transformar simples materiales en piezas llenas de vida.</p>
+          <p className="font-bold">Detalles tejidos que perduran.</p>
         </div>
+        <Link to="/catalogo" className="btn-primary mt-7">Ver productos</Link>
       </div>
-
-      {/* timeline */}
-      <section className="mt-12">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {TIMELINE.map((t) => (
-            <div key={t.titulo} className="card flex flex-col items-center gap-3 p-5 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-salupi-accent/30">
-                <BrandImg src={t.icon} alt={t.alt} className="h-9 w-9 object-contain" hiddenIfMissing />
-              </span>
-              <h2 className="font-serif text-lg text-salupi-brown">{t.titulo}</h2>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <div className="mt-4 flex justify-center">
-        <span className="flex h-10 w-10 items-center justify-center">
-          <BrandImg src="/salupi-logo.jpeg" alt="Lana" className="h-9 object-contain" hiddenIfMissing />
-        </span>
-      </div>
+      <div className="arco pointer-events-none mx-auto w-72 px-8 pt-16"><Pieza id="lampara" prioridad className="mx-auto h-80 w-auto" /></div>
     </div>
   )
 }

@@ -21,7 +21,7 @@ export default function Filters({ filters, onChange, maxPriceHint }) {
             className="field px-2 py-1.5"
             aria-label="Precio mínimo"
           />
-          <span className="text-salupi-brown/90">–</span>
+          <span className="text-salupi-brown">–</span>
           <input
             type="number"
             min="0"
@@ -34,9 +34,9 @@ export default function Filters({ filters, onChange, maxPriceHint }) {
           />
         </div>
         {maxPriceHint != null && (
-          <p className="mt-1 text-xs text-salupi-brown/90">Máx. disponible: {formatCOP(maxPriceHint) || '—'}</p>
+          <p className="mt-1 text-xs text-salupi-brown">Máx. disponible: {formatCOP(maxPriceHint) || '—'}</p>
         )}
-        <p className="mt-1 text-[11px] text-salupi-brown/90">Los productos «Consultar precio» no se filtran por precio.</p>
+        <p className="mt-1 text-[11px] text-salupi-brown">Los productos «Consultar precio» no se filtran por precio.</p>
       </div>
 
       <label className="flex cursor-pointer items-center gap-2 text-sm text-salupi-brown">
@@ -52,7 +52,7 @@ export default function Filters({ filters, onChange, maxPriceHint }) {
       <button
         type="button"
         onClick={() => onChange({ minPrice: null, maxPrice: null, inStock: false })}
-        className="inline-flex min-h-6 items-center text-xs text-salupi-brown/90 underline hover:underline"
+        className="inline-flex min-h-6 items-center text-xs text-salupi-brown underline hover:underline"
       >
         Limpiar filtros
       </button>
