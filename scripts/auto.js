@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CRM = (process.env.CRM_URL || 'http://127.0.0.1:4740').replace(/\/+$/, '')
+// Dirección de la tienda, para comprobar que el cambio ya se ve
+const SITIO = (process.env.SITIO_URL || 'https://salupicrochet.com').replace(/\/+$/, '')
 const CADA = Number(process.env.AUTO_SEGUNDOS || 60) * 1000
 const NOMBRE = 'salupi-web.service'
 const UNIDAD = path.join(os.homedir(), '.config/systemd/user', NOMBRE)
@@ -59,7 +61,37 @@ async function catalogo() {
   }
 }
 
+/** Notificación de escritorio; en la terminal y el registro queda siempre el mensaje. */
+function avisar(texto) {
+  console.log(texto)
+  if (process.platform === 'linux') spawnSync('notify-send', ['Salupi Crochet', texto])
+}
+
+const enviado = () => {
+  try {
+    return execFileSync('git', ['rev-parse', '@{u}'], { cwd: RAIZ, encoding: 'utf8' }).trim()
+  } catch {
+    return null
+  }
+}
+
+/** Espera (máximo 10 minutos) a que la web publicada tenga la versión que se envió. */
+async function esperarEnLinea() {
+  const version = fs.readFileSync(path.join(RAIZ, 'public/crm-version.txt'), 'utf8').trim()
+  for (let i = 0; i < 40; i++) {
+    try {
+      const res = await fetch(`${SITIO}/crm-version.txt?t=${Date.now()}`, { signal: AbortSignal.timeout(10000) })
+      if (res.ok && (await res.text()).trim() === version) return avisar('Listo: el cambio ya se ve en la web.')
+    } catch {
+      // sin internet por un momento: se vuelve a mirar
+    }
+    await new Promise((ok) => setTimeout(ok, 15000))
+  }
+  avisar('Se envió, pero la web aún no muestra el cambio. Revisa la pestaña Actions en GitHub.')
+}
+
 async function vigilar() {
+  let fallo = false
   let anterior = null
   let publicado = null
   console.log(`Vigilando el CRM en ${CRM}.`)
@@ -67,14 +99,22 @@ async function vigilar() {
     const actual = await catalogo()
     // Espera a que dos revisiones seguidas coincidan, para no publicar a medio editar
     if (actual !== null && actual === anterior && actual !== publicado) {
+      const antes = enviado()
       const r = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/desde-crm.js'), '--publicar'], {
         cwd: RAIZ,
         stdio: 'inherit',
         // Sin clave guardada es mejor fallar y reintentar que quedarse preguntando
         env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
       })
-      if (r.status === 0) publicado = actual
-      else console.error('No se pudo publicar. Reintento en la próxima revisión.')
+      if (r.status === 0) {
+        publicado = actual
+        fallo = false
+        if (enviado() !== antes) await esperarEnLinea()
+      } else {
+        console.error('No se pudo publicar. Reintento en la próxima revisión.')
+        if (!fallo) avisar('No se pudo publicar en la web. Se volverá a intentar.')
+        fallo = true
+      }
     }
     anterior = actual
     await new Promise((ok) => setTimeout(ok, CADA))

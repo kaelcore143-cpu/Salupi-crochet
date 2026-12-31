@@ -12,6 +12,8 @@ import { CATEGORIES } from '../src/data/categories.js'
 const CRM = (process.env.CRM_URL || 'http://127.0.0.1:4740').replace(/\/+$/, '')
 const DESTINO = 'src/data/products.js'
 const FOTOS = 'public/fotos/crm'
+// Se publica con la web: sirve para saber cuándo el cambio ya está en línea
+const VERSION = 'public/crm-version.txt'
 const publicar = process.argv.includes('--publicar')
 const vaciar = process.argv.includes('--vaciar')
 
@@ -97,12 +99,13 @@ export const PRODUCTS = ${productos.length ? JSON.stringify(productos, null, 2) 
 export const PLACEHOLDER_IMAGE = '/salupi-placeholder.svg'
 `,
 )
+fs.writeFileSync(VERSION, createHash('sha256').update(fs.readFileSync(DESTINO)).digest('hex'))
 console.log(`${productos.length} producto(s) traídos del CRM.`)
 
 if (publicar) {
   const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
   execFileSync(npm, ['run', 'build'], { stdio: 'inherit', shell: process.platform === 'win32' })
-  const rutas = [DESTINO, FOTOS].filter((r) => fs.existsSync(r) && (r === DESTINO || usadas.size || git('ls-files', r)))
+  const rutas = [DESTINO, VERSION, FOTOS].filter((r) => fs.existsSync(r) && (r !== FOTOS || usadas.size || git('ls-files', r)))
   git('add', '-A', '--', ...rutas)
   if (git('diff', '--cached', '--name-only')) git('commit', '-m', 'Actualiza el catálogo desde el CRM', '--', ...rutas)
   // También reintenta lo que quedó sin subir (por ejemplo, si no había internet)
