@@ -45,8 +45,10 @@ const catalogo = await (await pedir('/catalog.json')).json()
 if (!Array.isArray(catalogo.cards)) salir('Eso no parece el catálogo del CRM.')
 if (catalogo.cards.some((c) => c.priceMinor === undefined)) salir(`El CRM en ${CRM} no es el de Salupi (le faltan datos de tienda).`)
 
-const habiaProductos = !/export const PRODUCTS = \[\]/.test(fs.readFileSync(DESTINO, 'utf8'))
-if (!catalogo.cards.length && habiaProductos && !vaciar) {
+// Quedar vacía solo vale si todo lo que hay en la web se eliminó a propósito en el CRM
+const actuales = [...fs.readFileSync(DESTINO, 'utf8').matchAll(/"id": ("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1]))
+const eliminados = new Set(catalogo.eliminados || [])
+if (!catalogo.cards.length && !actuales.every((id) => eliminados.has(id)) && !vaciar) {
   salir('El CRM no tiene productos visibles y la web sí. No cambié nada. Si quieres dejarla vacía: npm run crm -- --vaciar')
 }
 
