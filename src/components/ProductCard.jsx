@@ -1,3 +1,4 @@
+import { MOSTRAR_RESENAS } from '../data/negocio'
 import { Link } from 'react-router-dom'
 import { productImage, discountPct, isOnSale } from '../data/index'
 import { priceLabel } from '../utils/format'
@@ -39,9 +40,11 @@ export default function ProductCard({ product }) {
 
         {product.descripcion && <p className="line-clamp-2 text-sm text-salupi-brown">{product.descripcion}</p>}
 
-        <div className="mt-1">
-          <StarRating value={average} count={count} size={14} />
-        </div>
+        {MOSTRAR_RESENAS && (
+          <div className="mt-1">
+            <StarRating value={average} count={count} size={14} />
+          </div>
+        )}
 
         <div className="mt-auto pt-1">
           <div className="flex items-baseline gap-2">

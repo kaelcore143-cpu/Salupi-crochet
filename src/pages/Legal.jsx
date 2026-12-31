@@ -1,3 +1,4 @@
+import { MOSTRAR_RESENAS } from '../data/negocio'
 import Breadcrumbs from '../components/Breadcrumbs'
 
 // Borrador: describe solo cómo funciona el sitio hoy. La dueña debe revisarlo.
@@ -14,7 +15,7 @@ const PAGES = {
   privacidad: {
     titulo: 'Política de Privacidad',
     parrafos: [
-      'El carrito y las reseñas se guardan únicamente en tu navegador.',
+      MOSTRAR_RESENAS ? 'El carrito y las reseñas se guardan únicamente en tu navegador.' : 'El carrito se guarda únicamente en tu navegador.',
       'Si nos escribes o pides las novedades por WhatsApp, recibimos los datos que envíes en ese mensaje y los usamos para atenderte.',
       'Puedes pedirnos por WhatsApp que eliminemos tus datos.',
     ],

@@ -1,3 +1,4 @@
+import { MOSTRAR_RESENAS } from '../data/negocio'
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -110,7 +111,7 @@ export default function ProductDetail() {
           <h1 className="section-title">{product.nombre}</h1>
 
           <div className="mt-2 flex items-center gap-3">
-            <StarRating value={average} count={count} size={18} />
+            {MOSTRAR_RESENAS && <StarRating value={average} count={count} size={18} />}
             {category && (
               <Link to={`/categoria/${category.id}`} className="chip hover:border-salupi-brown/40">
                 {category.nombre}
@@ -195,7 +196,7 @@ export default function ProductDetail() {
       </div>
 
       {/* reseñas */}
-      <ReviewsSection slug={product.slug} />
+      {MOSTRAR_RESENAS && <ReviewsSection slug={product.slug} />}
 
       {/* relacionados */}
       {related.length > 0 && (

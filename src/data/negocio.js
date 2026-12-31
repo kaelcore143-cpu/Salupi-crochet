@@ -7,3 +7,7 @@ export const REDES = {
   tiktok: '',
   youtube: '',
 }
+
+// Las reseñas hoy solo se guardan en el navegador de quien las escribe: ocultas
+// hasta que todos puedan verlas. Para volver a mostrarlas, pon true.
+export const MOSTRAR_RESENAS = false
