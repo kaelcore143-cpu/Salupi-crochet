@@ -6,12 +6,12 @@ export const PRODUCTS = [
     "nombre": "peluche de opencode",
     "categoria": "amigurumis",
     "descripcion": "es un peluche de prueba",
-    "precio": null,
+    "precio": 70000,
     "imagenes": [
       "/fotos/crm/ad092d155e4983ca.webp",
       "/fotos/crm/0796fdfddedce992.webp"
     ],
-    "destacado": false,
+    "destacado": true,
     "personalizable": false
   }
 ]
