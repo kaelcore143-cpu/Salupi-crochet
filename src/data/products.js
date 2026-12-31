@@ -5,7 +5,7 @@ export const PRODUCTS = [
     "slug": "peluche-de-opencode",
     "nombre": "peluche de opencode",
     "categoria": "amigurumis",
-    "descripcion": "es un peluche de prueba",
+    "descripcion": "Es un peluche dedicado a una persona programadora :)",
     "precio": 70000,
     "imagenes": [
       "/fotos/crm/ad092d155e4983ca.webp",
