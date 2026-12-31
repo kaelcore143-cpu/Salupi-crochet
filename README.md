@@ -19,6 +19,8 @@ npm run crm        # trae los productos para revisarlos con npm run dev
 npm run publicar   # los trae, compila y sube la web
 ```
 
+Para que se publique sola: `npm run auto:instalar` (Linux; necesita que `git push` funcione sin pedir clave).
+
 `src/data/products.js` y `public/fotos/crm/` los genera el CRM: no los edites a mano.
 
 ## Agregar un producto sin CRM

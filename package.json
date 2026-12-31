@@ -9,7 +9,10 @@
     "preview": "vite preview",
     "foto": "node scripts/foto.js",
     "crm": "node scripts/desde-crm.js",
-    "publicar": "node scripts/desde-crm.js --publicar"
+    "publicar": "node scripts/desde-crm.js --publicar",
+    "auto": "node scripts/auto.js",
+    "auto:instalar": "node scripts/auto.js --instalar",
+    "auto:quitar": "node scripts/auto.js --quitar"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.0",

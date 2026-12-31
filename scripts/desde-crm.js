@@ -36,7 +36,7 @@ async function pedir(ruta) {
 
 if (publicar) {
   if (git('branch', '--show-current') !== 'main') salir('Para publicar debes estar en la rama main.')
-  git('pull', '--ff-only')
+  git('pull', '--rebase', '--autostash')
 }
 
 const catalogo = await (await pedir('/catalog.json')).json()
@@ -104,10 +104,11 @@ if (publicar) {
   execFileSync(npm, ['run', 'build'], { stdio: 'inherit', shell: process.platform === 'win32' })
   const rutas = [DESTINO, FOTOS].filter((r) => fs.existsSync(r) && (r === DESTINO || usadas.size || git('ls-files', r)))
   git('add', '-A', '--', ...rutas)
-  if (!git('diff', '--cached', '--name-only')) {
+  if (git('diff', '--cached', '--name-only')) git('commit', '-m', 'Actualiza el catálogo desde el CRM', '--', ...rutas)
+  // También reintenta lo que quedó sin subir (por ejemplo, si no había internet)
+  if (git('rev-list', '--count', '@{u}..HEAD') === '0') {
     console.log('No hay cambios que publicar.')
   } else {
-    git('commit', '-m', 'Actualiza el catálogo desde el CRM', '--', ...rutas)
     git('push')
     console.log('Enviado. En unos minutos se verá en salupicrochet.com.')
   }
