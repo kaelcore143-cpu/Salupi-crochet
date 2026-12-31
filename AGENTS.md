@@ -4,7 +4,7 @@
 
 Tienda de Salupi Crochet (tejidos hechos a mano). El pedido se cierra por WhatsApp; no hay pagos ni backend.
 Se publica en `salupicrochet.com` con GitHub Pages al hacer push a `main`.
-**El catálogo está vacío a propósito** porque los productos se manejarán desde un CRM que está en desarrollo.
+Los productos vienen del CRM de Salupi: `npm run publicar` regenera `src/data/products.js` y `public/fotos/crm/` (no editarlos a mano).
 Datos confirmados: Medellín, pedidos en 3 a 5 días, pago por transferencia, precio fijo salvo personalizados.
 
 ## Stack y comandos

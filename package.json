@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
-    "foto": "node scripts/foto.js"
+    "foto": "node scripts/foto.js",
+    "crm": "node scripts/desde-crm.js",
+    "publicar": "node scripts/desde-crm.js --publicar"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.0",

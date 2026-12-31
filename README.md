@@ -10,7 +10,18 @@ npm run build    # genera /dist
 
 Push a `main` publica en GitHub Pages.
 
-## Agregar un producto
+## Productos desde el CRM
+
+Con el CRM de Salupi abierto:
+
+```bash
+npm run crm        # trae los productos para revisarlos con npm run dev
+npm run publicar   # los trae, compila y sube la web
+```
+
+`src/data/products.js` y `public/fotos/crm/` los genera el CRM: no los edites a mano.
+
+## Agregar un producto sin CRM
 
 1. `npm run foto -- "Flores/original.jpg" ramo-de-tulipanes`
 2. Copia el ejemplo de `src/data/products.js` y llena los datos.
